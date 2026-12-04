@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MANKONJENI ATELIER | Vivid Live Glass Wallpaper — Perfumes, Watches, Fashion, Makeup, Tupperware, Hair, Herbal & Bridal</title>
+  <title>MANKONJENI ATELIER | Marketplace & On-Site COD Checkout — Perfumes, Watches, Fashion, Makeup, Tupperware, Hair, Herbal & Bridal</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -62,10 +62,10 @@
     .glass-luxe {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(145deg, rgba(255, 253, 249, 0.68) 0%, rgba(239, 230, 216, 0.56) 100%);
+      background: linear-gradient(145deg, rgba(255, 253, 249, 0.72) 0%, rgba(239, 230, 216, 0.60) 100%);
       backdrop-filter: blur(16px) saturate(140%);
       -webkit-backdrop-filter: blur(16px) saturate(140%);
-      border: 1px solid rgba(255, 253, 249, 0.88);
+      border: 1px solid rgba(255, 253, 249, 0.9);
       box-shadow:
         0 18px 40px -14px rgba(86, 54, 31, 0.24),
         inset 0 1px 0 rgba(255, 255, 255, 0.92);
@@ -76,7 +76,7 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background: linear-gradient(115deg, transparent 20%, rgba(255, 253, 249, 0.5) 50%, transparent 80%);
+      background: linear-gradient(115deg, transparent 20%, rgba(255, 253, 249, 0.52) 50%, transparent 80%);
       transform: translateX(-120%);
       transition: transform 0.85s ease;
     }
@@ -91,10 +91,10 @@
       transform: translateX(120%);
     }
     .cream-card {
-      background: rgba(255, 253, 249, 0.78);
+      background: rgba(255, 253, 249, 0.84);
       backdrop-filter: blur(12px);
-      border: 1px solid rgba(223, 208, 188, 0.92);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(223, 208, 188, 0.94);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
     .store-page { display: none; }
     .store-page.active { display: block; animation: pageFade 0.25s ease-out; }
@@ -116,11 +116,11 @@
 
   <!-- Top Banner -->
   <div class="bg-[#e4d6c3]/90 backdrop-blur-md border-b border-[#cfb99d] text-[#3d291c] text-[11px] sm:text-xs py-2 px-3 text-center font-medium tracking-wide relative z-50">
-    ✨ <strong>MANKONJENI ATELIER</strong> • Home Delivery Across <strong>Johannesburg, Soweto, Bez Valley</strong> & Surrounds • Contact: <strong>+27 64 017 7796 (Thoe)</strong>
+    ✨ <strong>MANKONJENI ATELIER</strong> • Cash on Delivery (COD) Across <strong>Johannesburg, Soweto, Bez Valley</strong> & Surrounds • Dispatch Contact: <strong>+27 64 017 7796 (Thoe)</strong>
   </div>
 
-  <!-- Sticky Glass Navigation -->
-  <nav class="sticky top-0 z-50 bg-[#faf6f0]/80 backdrop-blur-xl border-b border-[#d7c3a8]/90">
+  <!-- Sticky Marketplace Glass Navigation -->
+  <nav class="sticky top-0 z-50 bg-[#faf6f0]/82 backdrop-blur-xl border-b border-[#d7c3a8]/90">
     <div class="max-w-7xl mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-2">
       <button onclick="redirectToPage('home')" class="flex items-center gap-2.5 shrink-0 text-left">
         <div class="w-10 h-10 rounded-full bg-[#a47148] p-[2px] shadow-sm">
@@ -145,22 +145,21 @@
         <a href="?page=hair-styling" onclick="onPageLink(event, 'hair-styling')" data-nav-page="hair-styling" class="nav-page-link hover:text-[#8b5a2b] transition">Hair & Styling</a>
         <a href="?page=herbal-medication" onclick="onPageLink(event, 'herbal-medication')" data-nav-page="herbal-medication" class="nav-page-link hover:text-[#8b5a2b] transition">Herbal Medication</a>
         <a href="?page=bridal-events" onclick="onPageLink(event, 'bridal-events')" data-nav-page="bridal-events" class="nav-page-link hover:text-[#8b5a2b] transition">Bridal & Events</a>
-        <a href="?page=cart" onclick="onPageLink(event, 'cart')" data-nav-page="cart" class="nav-page-link hover:text-[#8b5a2b] transition">Cart</a>
+        <a href="?page=cart" onclick="onPageLink(event, 'cart')" data-nav-page="cart" class="nav-page-link hover:text-[#8b5a2b] transition">Checkout Cart</a>
       </div>
 
-      <!-- Call / WhatsApp (Thoe) & Cart Button -->
+      <!-- Dispatch Info & Cart Button -->
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <a href="tel:+27640177796" title="Call Thoe (+27 64 017 7796)" class="bg-[#fffdf9]/90 hover:bg-[#e4d6c3] border border-[#cfb99d] text-[#3d291c] text-xs font-bold px-2.5 sm:px-3 py-2 rounded-full flex items-center gap-1 transition">
+        <span class="hidden sm:inline-flex items-center gap-1 bg-[#fffdf9]/90 border border-[#cfb99d] text-[#3d291c] text-xs font-bold px-3 py-2 rounded-full">
+          <span>💵</span> COD Enabled
+        </span>
+        <a href="tel:+27640177796" title="Thoe Dispatch Line (+27 64 017 7796)" class="bg-[#fffdf9]/90 hover:bg-[#e4d6c3] border border-[#cfb99d] text-[#3d291c] text-xs font-bold px-2.5 sm:px-3 py-2 rounded-full flex items-center gap-1 transition">
           <span>📞</span>
-          <span class="hidden sm:inline">+27 64 017 7796 (Thoe)</span>
+          <span class="hidden lg:inline">Thoe: +27 64 017 7796</span>
         </a>
-        <a href="https://wa.me/27640177796?text=Hello%20Thoe%20at%20Mankonjeni%20Atelier!%20I%20would%20like%20to%20order%20or%20book%20home%20delivery." target="_blank" rel="noopener" class="bg-[#8b5a2b] hover:bg-[#6f4524] text-[#fffdf9] text-xs font-extrabold px-3 py-2 rounded-full shadow flex items-center gap-1 transition">
-          <span>💬</span>
-          <span class="hidden md:inline">WhatsApp Thoe</span>
-        </a>
-        <button onclick="redirectToPage('cart')" class="luxe-btn text-xs font-extrabold px-3 py-2 rounded-full shadow flex items-center gap-1">
+        <button onclick="redirectToPage('cart')" class="luxe-btn text-xs font-extrabold px-3.5 py-2 rounded-full shadow flex items-center gap-1.5">
           <span>🛍️</span>
-          <span class="cart-count-badge">0</span>
+          <span>Cart (<span class="cart-count-badge">0</span>)</span>
         </button>
       </div>
     </div>
@@ -176,78 +175,110 @@
       <a href="?page=hair-styling" onclick="onPageLink(event, 'hair-styling')" data-nav-page="hair-styling" class="nav-page-link px-2.5 py-1 rounded-lg bg-[#fffdf9] text-[#3d291c] whitespace-nowrap">Hair & Styling</a>
       <a href="?page=herbal-medication" onclick="onPageLink(event, 'herbal-medication')" data-nav-page="herbal-medication" class="nav-page-link px-2.5 py-1 rounded-lg bg-[#fffdf9] text-[#3d291c] whitespace-nowrap">Herbal Medication</a>
       <a href="?page=bridal-events" onclick="onPageLink(event, 'bridal-events')" data-nav-page="bridal-events" class="nav-page-link px-2.5 py-1 rounded-lg bg-[#fffdf9] text-[#3d291c] whitespace-nowrap">Bridal & Events</a>
-      <a href="?page=cart" onclick="onPageLink(event, 'cart')" data-nav-page="cart" class="nav-page-link px-2.5 py-1 rounded-lg bg-[#a47148] text-[#fffdf9] whitespace-nowrap ml-auto">Cart (<span class="cart-count-badge">0</span>)</a>
+      <a href="?page=cart" onclick="onPageLink(event, 'cart')" data-nav-page="cart" class="nav-page-link px-2.5 py-1 rounded-lg bg-[#a47148] text-[#fffdf9] whitespace-nowrap ml-auto">Checkout Cart (<span class="cart-count-badge">0</span>)</a>
     </div>
   </nav>
 
   <!-- ==================== PAGE 1: HOME (?page=home) ==================== -->
   <section id="page-home" class="store-page active relative z-10 max-w-7xl mx-auto px-3 sm:px-4 py-8 sm:py-12">
+    <!-- Marketplace Highlights Bar -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+      <div class="cream-card rounded-2xl p-3.5 flex items-center gap-3">
+        <span class="text-xl">💵</span>
+        <div>
+          <p class="text-xs font-extrabold text-[#2b1d14]">Cash on Delivery (COD)</p>
+          <p class="text-[11px] text-[#6b5344]">Pay when delivered to your door</p>
+        </div>
+      </div>
+      <div class="cream-card rounded-2xl p-3.5 flex items-center gap-3">
+        <span class="text-xl">🚚</span>
+        <div>
+          <p class="text-xs font-extrabold text-[#2b1d14]">JHB • Soweto • Bez Valley</p>
+          <p class="text-[11px] text-[#6b5344]">Home & surrounding suburbs</p>
+        </div>
+      </div>
+      <div class="cream-card rounded-2xl p-3.5 flex items-center gap-3">
+        <span class="text-xl">🧾</span>
+        <div>
+          <p class="text-xs font-extrabold text-[#2b1d14]">Direct On-Site Checkout</p>
+          <p class="text-[11px] text-[#6b5344]">No forced WhatsApp redirect</p>
+        </div>
+      </div>
+      <div class="cream-card rounded-2xl p-3.5 flex items-center gap-3">
+        <span class="text-xl">📋</span>
+        <div>
+          <p class="text-xs font-extrabold text-[#2b1d14]">Thoe Order Slip</p>
+          <p class="text-[11px] text-[#6b5344]">Full customer & COD details ready</p>
+        </div>
+      </div>
+    </div>
+
     <div class="glass-luxe rounded-3xl p-5 sm:p-10 mb-8 grid lg:grid-cols-12 gap-8 items-center">
       <div class="lg:col-span-7 space-y-4 text-center lg:text-left">
         <span class="inline-block bg-[#fffdf9]/90 border border-[#cfb99d] text-[#6f4524] text-[11px] font-bold px-3.5 py-1 rounded-full">
-          MANKONJENI ONLINE STORE • CURRENCY: SOUTH AFRICAN RANDS (ZAR)
+          MANKONJENI MARKETPLACE • CURRENCY: SOUTH AFRICAN RANDS (ZAR) • PAYMENT: COD
         </span>
         <h1 class="font-luxury text-4xl sm:text-6xl font-bold leading-tight text-[#2b1d14]">
           Curated by <span class="brown-gradient-text italic">Mankonjeni</span>, Delivered to Your Door.
         </h1>
         <p class="text-sm sm:text-base text-[#3d291c] leading-relaxed max-w-2xl mx-auto lg:mx-0">
-          Home delivery across <strong>Johannesburg, Soweto, Bez Valley</strong>, and surrounding areas. Explore separate pages for <strong>Glass & High-Concentration Oil Perfumes (Men & Women)</strong>, <strong>Smart Watches</strong>, <strong>Fashion & Rhinestone Tops</strong>, <strong>Makeup Kits</strong>, <strong>Tupperware</strong>, <strong>Hair Dressing & Styling</strong>, <strong>Herbal Medication</strong>, and <strong>Bridal & Events Makeup at Home</strong>—with interactive measurement scales, detailed notes, ZAR pricing, and cart checkout via <strong>+27 64 017 7796 (Thoe)</strong>.
+          Shop like a full-scale marketplace across dedicated pages—<strong>Glass & High-Concentration Oil Perfumes (Men & Women)</strong>, <strong>Smart Watches</strong>, <strong>Fashion & Rhinestone Tops</strong>, <strong>Makeup Kits</strong>, <strong>Tupperware</strong>, <strong>Hair Dressing & Styling</strong>, <strong>Herbal Medication</strong>, and <strong>Bridal & Events Makeup at Home</strong>. Add items, fill your complete delivery address & customer details on the cart page, choose <strong>Cash on Delivery (COD)</strong>, and place your order directly on the website.
         </p>
 
         <div class="flex flex-wrap gap-2.5 justify-center lg:justify-start pt-1">
-          <a href="tel:+27640177796" class="bg-[#fffdf9]/90 hover:bg-[#e4d6c3] border border-[#cfb99d] text-[#2b1d14] font-bold px-4 py-2.5 rounded-full text-xs sm:text-sm transition">
-            📞 Call Thoe: +27 64 017 7796
-          </a>
-          <a href="https://wa.me/27640177796?text=Hello%20Thoe!%20I%20am%20visiting%20Mankonjeni%20Atelier%20for%20delivery%20in%20Johannesburg%20%2F%20Soweto%20%2F%20Bez%20Valley." target="_blank" rel="noopener" class="luxe-btn font-extrabold px-5 py-2.5 rounded-full text-xs sm:text-sm shadow transition">
-            💬 WhatsApp Thoe
-          </a>
+          <button onclick="redirectToPage('cart')" class="luxe-btn font-extrabold px-5 py-2.5 rounded-full text-xs sm:text-sm shadow transition">
+            🛍️ Go to Cart & COD Checkout (<span class="cart-count-badge">0</span>)
+          </button>
+          <button onclick="redirectToPage('perfumes')" class="bg-[#fffdf9]/90 hover:bg-[#e4d6c3] border border-[#8b5a2b] text-[#6f4524] font-extrabold px-4 py-2.5 rounded-full text-xs sm:text-sm transition">
+            ✨ Explore Perfumes →
+          </button>
           <button onclick="redirectToPage('smart-watches')" class="bg-[#fffdf9]/90 hover:bg-[#e4d6c3] border border-[#8b5a2b] text-[#6f4524] font-extrabold px-4 py-2.5 rounded-full text-xs sm:text-sm transition">
-            ⌚ Smart Watches Page →
+            ⌚ Smart Watches →
           </button>
           <button onclick="redirectToPage('fashion-apparel')" class="bg-[#fffdf9]/90 hover:bg-[#e4d6c3] border border-[#8b5a2b] text-[#6f4524] font-extrabold px-4 py-2.5 rounded-full text-xs sm:text-sm transition">
-            ✨ Fashion & Tops Page →
+            👗 Fashion & Tops →
           </button>
         </div>
       </div>
 
       <!-- Delivery Zones & Dedicated Pages Quick Card -->
       <div class="lg:col-span-5 cream-card rounded-2xl p-5 space-y-3">
-        <p class="text-xs uppercase tracking-widest text-[#8b5a2b] font-extrabold">Home Delivery Zones & Dedicated Pages</p>
+        <p class="text-xs uppercase tracking-widest text-[#8b5a2b] font-extrabold">Dedicated Storefront Pages & Delivery Zones</p>
         <p class="text-xs text-[#3d291c] leading-relaxed">
           <strong>Johannesburg</strong> (CBD, Sandton, Rosebank, Yeoville, Kensington), <strong>Soweto</strong> (Orlando, Dobsonville, Maponya/Kliptown, Meadowlands), <strong>Bez Valley</strong> (Bezuidenhout Valley, Bruma, Observatory) & surrounding suburbs.
         </p>
         <div class="grid grid-cols-1 gap-1.5 pt-1 text-xs font-bold">
           <button onclick="redirectToPage('perfumes')" class="flex items-center justify-between bg-[#efe6d8]/90 hover:bg-[#e4d6c3] px-3.5 py-2 rounded-xl border border-[#d7c3a8] text-left transition">
             <span>1. Perfumes Page (Men & Women Glass + Oil Perfumes)</span>
-            <span class="text-[#8b5a2b]">Redirect →</span>
+            <span class="text-[#8b5a2b]">Open →</span>
           </button>
           <button onclick="redirectToPage('smart-watches')" class="flex items-center justify-between bg-[#efe6d8]/90 hover:bg-[#e4d6c3] px-3.5 py-2 rounded-xl border border-[#d7c3a8] text-left transition">
             <span>2. Smart Watches Page (QAGSFLC Watch & Full Catalog)</span>
-            <span class="text-[#8b5a2b]">Redirect →</span>
+            <span class="text-[#8b5a2b]">Open →</span>
           </button>
           <button onclick="redirectToPage('fashion-apparel')" class="flex items-center justify-between bg-[#efe6d8]/90 hover:bg-[#e4d6c3] px-3.5 py-2 rounded-xl border border-[#d7c3a8] text-left transition">
             <span>3. Fashion & Tops Page (Rhinestone Camisole & Full Catalog)</span>
-            <span class="text-[#8b5a2b]">Redirect →</span>
+            <span class="text-[#8b5a2b]">Open →</span>
           </button>
           <button onclick="redirectToPage('makeup-kit')" class="flex items-center justify-between bg-[#efe6d8]/90 hover:bg-[#e4d6c3] px-3.5 py-2 rounded-xl border border-[#d7c3a8] text-left transition">
             <span>4. Makeup Kit Page (Full Catalog)</span>
-            <span class="text-[#8b5a2b]">Redirect →</span>
+            <span class="text-[#8b5a2b]">Open →</span>
           </button>
           <button onclick="redirectToPage('tupperware')" class="flex items-center justify-between bg-[#efe6d8]/90 hover:bg-[#e4d6c3] px-3.5 py-2 rounded-xl border border-[#d7c3a8] text-left transition">
             <span>5. Tupperware Products Page (Spoons to Large Dishes)</span>
-            <span class="text-[#8b5a2b]">Redirect →</span>
+            <span class="text-[#8b5a2b]">Open →</span>
           </button>
           <button onclick="redirectToPage('hair-styling')" class="flex items-center justify-between bg-[#efe6d8]/90 hover:bg-[#e4d6c3] px-3.5 py-2 rounded-xl border border-[#d7c3a8] text-left transition">
             <span>6. Hair Dressing & Styling Page (Full Catalog)</span>
-            <span class="text-[#8b5a2b]">Redirect →</span>
+            <span class="text-[#8b5a2b]">Open →</span>
           </button>
           <button onclick="redirectToPage('herbal-medication')" class="flex items-center justify-between bg-[#efe6d8]/90 hover:bg-[#e4d6c3] px-3.5 py-2 rounded-xl border border-[#d7c3a8] text-left transition">
             <span>7. Herbal Medication Page (Full Catalog)</span>
-            <span class="text-[#8b5a2b]">Redirect →</span>
+            <span class="text-[#8b5a2b]">Open →</span>
           </button>
           <button onclick="redirectToPage('bridal-events')" class="flex items-center justify-between bg-[#efe6d8]/90 hover:bg-[#e4d6c3] px-3.5 py-2 rounded-xl border border-[#d7c3a8] text-left transition">
             <span>8. Bridal & Events Makeup at Home Page (All Events)</span>
-            <span class="text-[#8b5a2b]">Redirect →</span>
+            <span class="text-[#8b5a2b]">Open →</span>
           </button>
         </div>
       </div>
@@ -267,13 +298,13 @@
   <section id="page-herbal-medication" class="store-page relative z-10 max-w-7xl mx-auto px-3 sm:px-4 py-8 sm:py-12"></section>
   <section id="page-bridal-events" class="store-page relative z-10 max-w-7xl mx-auto px-3 sm:px-4 py-8 sm:py-12"></section>
 
-  <!-- ==================== CART PAGE (?page=cart) ==================== -->
+  <!-- ==================== CART & ON-SITE COD CHECKOUT PAGE (?page=cart) ==================== -->
   <section id="page-cart" class="store-page relative z-10 max-w-7xl mx-auto px-3 sm:px-4 py-8 sm:py-12">
     <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
       <div>
         <a href="?page=home" onclick="onPageLink(event, 'home')" class="text-xs text-[#8b5a2b] hover:underline font-bold mb-1 inline-block">← Back to Home</a>
-        <span class="block text-xs uppercase tracking-widest text-[#8b5a2b] font-bold">Dedicated Cart Page</span>
-        <h2 class="font-luxury text-3xl sm:text-5xl font-bold text-[#2b1d14]">Mankonjeni Shopping Cart</h2>
+        <span class="block text-xs uppercase tracking-widest text-[#8b5a2b] font-bold">On-Site Cart & Cash on Delivery (COD) Checkout</span>
+        <h2 class="font-luxury text-3xl sm:text-5xl font-bold text-[#2b1d14]">Mankonjeni Checkout</h2>
       </div>
       <button onclick="clearCartItems()" class="bg-[#fffdf9]/90 hover:bg-[#e4d6c3] border border-[#cfb99d] text-[#9e3b24] text-xs font-bold px-4 py-2.5 rounded-xl">
         Clear Cart
@@ -281,60 +312,96 @@
     </div>
 
     <div class="glass-luxe rounded-3xl p-5 sm:p-8 grid lg:grid-cols-12 gap-8">
-      <div class="lg:col-span-7 space-y-4">
-        <h3 class="font-luxury text-2xl font-bold text-[#2b1d14] border-b border-[#d7c3a8] pb-3">
-          Added Items & Bookings (<span class="cart-count-badge">0</span>)
-        </h3>
-        <div id="cart-contents-list" class="space-y-3 min-h-[140px]"></div>
+      <!-- Left: Cart Items + Placed Order / Thoe Dispatch Slip -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="space-y-4">
+          <h3 class="font-luxury text-2xl font-bold text-[#2b1d14] border-b border-[#d7c3a8] pb-3">
+            1. Bag Items & Bookings (<span class="cart-count-badge">0</span>)
+          </h3>
+          <div id="cart-contents-list" class="space-y-3 min-h-[130px]"></div>
+        </div>
+
+        <!-- Placed Order Confirmation & Thoe Dispatch Record (Rendered On-Site Without Redirect) -->
+        <div id="placed-order-slip-container" class="space-y-3"></div>
       </div>
 
+      <!-- Right: Complete Customer Details, Delivery Address & COD Mode -->
       <div class="lg:col-span-5 cream-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-5">
         <div class="space-y-3.5">
-          <h3 class="font-luxury text-2xl font-bold text-[#2b1d14] border-b border-[#e4d6c3] pb-2">Delivery & Order Summary</h3>
+          <h3 class="font-luxury text-2xl font-bold text-[#2b1d14] border-b border-[#e4d6c3] pb-2">
+            2. Customer, Delivery & COD Details
+          </h3>
 
-          <div>
-            <label class="block text-xs font-bold text-[#4a3525] mb-1">Your Name</label>
-            <input id="order-customer-name" type="text" placeholder="Enter your full name" class="w-full bg-[#faf6f0] border border-[#cfb99d] rounded-xl px-3.5 py-2.5 text-sm text-[#2b1d14] focus:outline-none">
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-[#4a3525] mb-1">Full Name *</label>
+              <input id="checkout-full-name" type="text" placeholder="e.g. Nomsa Dlamini" class="w-full bg-[#faf6f0] border border-[#cfb99d] rounded-xl px-3.5 py-2.5 text-sm text-[#2b1d14] focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[#4a3525] mb-1">Phone Number *</label>
+              <input id="checkout-phone" type="tel" placeholder="e.g. +27 82 000 0000" class="w-full bg-[#faf6f0] border border-[#cfb99d] rounded-xl px-3.5 py-2.5 text-sm text-[#2b1d14] focus:outline-none">
+            </div>
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-[#4a3525] mb-1">Home Delivery Area (JHB / Soweto / Bez Valley & Surrounds)</label>
-            <select id="order-delivery-area" class="w-full bg-[#faf6f0] border border-[#cfb99d] rounded-xl px-3.5 py-2.5 text-sm text-[#2b1d14] font-semibold focus:outline-none">
-              <option value="Johannesburg (CBD / Inner City)">Johannesburg — CBD / Inner City</option>
-              <option value="Johannesburg (Sandton / Rosebank / Melrose)">Johannesburg — Sandton / Rosebank / Melrose</option>
-              <option value="Johannesburg (Yeoville / Berea / Hillbrow)">Johannesburg — Yeoville / Berea / Hillbrow</option>
-              <option value="Soweto (Orlando / Maponya / Pimville)">Soweto — Orlando / Maponya / Pimville</option>
-              <option value="Soweto (Dobsonville / Meadowlands / Protea)">Soweto — Dobsonville / Meadowlands / Protea</option>
-              <option value="Bez Valley (Bezuidenhout Valley / Bruma / Observatory)">Bez Valley — Bezuidenhout Valley / Bruma / Observatory</option>
-              <option value="Surrounding Areas (Kensington / Malvern / Bedfordview / Roodepoort)">Surrounding Areas — Kensington / Malvern / Bedfordview / Roodepoort</option>
+            <label class="block text-xs font-bold text-[#4a3525] mb-1">Delivery Zone (JHB / Soweto / Bez Valley & Surrounds) *</label>
+            <select id="checkout-zone" class="w-full bg-[#faf6f0] border border-[#cfb99d] rounded-xl px-3.5 py-2.5 text-sm text-[#2b1d14] font-semibold focus:outline-none">
+              <option value="Johannesburg — CBD / Inner City">Johannesburg — CBD / Inner City</option>
+              <option value="Johannesburg — Sandton / Rosebank / Melrose">Johannesburg — Sandton / Rosebank / Melrose</option>
+              <option value="Johannesburg — Yeoville / Berea / Hillbrow">Johannesburg — Yeoville / Berea / Hillbrow</option>
+              <option value="Soweto — Orlando / Maponya / Pimville">Soweto — Orlando / Maponya / Pimville</option>
+              <option value="Soweto — Dobsonville / Meadowlands / Protea">Soweto — Dobsonville / Meadowlands / Protea</option>
+              <option value="Bez Valley — Bezuidenhout Valley / Bruma / Observatory">Bez Valley — Bezuidenhout Valley / Bruma / Observatory</option>
+              <option value="Surrounding Areas — Kensington / Malvern / Bedfordview / Roodepoort">Surrounding Areas — Kensington / Malvern / Bedfordview / Roodepoort</option>
             </select>
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-[#4a3525] mb-1">Street Address / Event Date & Notes</label>
-            <input id="order-address-notes" type="text" placeholder="Street, complex/house no., or bridal/event date..." class="w-full bg-[#faf6f0] border border-[#cfb99d] rounded-xl px-3.5 py-2.5 text-sm text-[#2b1d14] focus:outline-none">
+            <label class="block text-xs font-bold text-[#4a3525] mb-1">Street Address, House/Complex No. & Suburb *</label>
+            <textarea id="checkout-street-address" rows="2" placeholder="Enter full street name, stand/house/flat number, complex/gate code, and suburb..." class="w-full bg-[#faf6f0] border border-[#cfb99d] rounded-xl px-3.5 py-2 text-sm text-[#2b1d14] focus:outline-none"></textarea>
           </div>
+
+          <div>
+            <label class="block text-xs font-bold text-[#4a3525] mb-1">Delivery Landmark / Event Date & Notes</label>
+            <input id="checkout-notes" type="text" placeholder="Nearby landmark, preferred time, or event date..." class="w-full bg-[#faf6f0] border border-[#cfb99d] rounded-xl px-3.5 py-2.5 text-sm text-[#2b1d14] focus:outline-none">
+          </div>
+
+          <!-- Mode of Payment (COD Only for Now) -->
+          <div class="bg-[#efe6d8]/90 border border-[#cfb99d] rounded-2xl p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[#6f4524]">Mode of Payment</span>
+              <span class="text-[10px] font-extrabold bg-[#fffdf9] border border-[#cfb99d] text-[#2b1d14] px-2.5 py-0.5 rounded-full">ACTIVE MODE</span>
+            </div>
+            <label class="flex items-center gap-2.5 pt-1 cursor-pointer">
+              <input id="payment-mode-cod" type="radio" name="paymentMode" value="Cash on Delivery (COD)" checked class="accent-[#8b5a2b] w-4 h-4">
+              <span class="text-sm font-extrabold text-[#2b1d14]">💵 Cash on Delivery (COD)</span>
+            </label>
+            <p class="text-[11px] text-[#5c4636] pl-6">
+              Pay cash in South African Rands (ZAR) upon delivery. Online card/EFT gateways are currently disabled—COD only.
+            </p>
+          </div>
+
+          <div id="checkout-error-msg" class="hidden text-xs font-bold text-[#9e3b24] bg-[#fdf2ef] border border-[#e5b8ad] rounded-xl p-3"></div>
 
           <div class="border-t border-[#e4d6c3] pt-3 space-y-1.5 text-sm">
             <div class="flex justify-between text-[#5c4636]">
-              <span>Total Quantity:</span>
+              <span>Total Items:</span>
               <strong id="cart-total-qty" class="text-[#2b1d14]">0</strong>
             </div>
+            <div class="flex justify-between text-[#5c4636]">
+              <span>Payment Method:</span>
+              <strong class="text-[#2b1d14]">Cash on Delivery (COD)</strong>
+            </div>
             <div class="flex justify-between items-baseline pt-2">
-              <span class="text-xs uppercase tracking-wider text-[#6b5344] font-extrabold">Total (ZAR):</span>
+              <span class="text-xs uppercase tracking-wider text-[#6b5344] font-extrabold">Total Payable on Delivery (ZAR):</span>
               <span id="cart-total-zar" class="font-luxury text-4xl font-bold brown-gradient-text">R0</span>
             </div>
           </div>
         </div>
 
-        <div class="space-y-2.5">
-          <button onclick="sendCartToThoeWhatsApp()" class="w-full py-3.5 px-5 rounded-2xl luxe-btn font-extrabold text-sm flex items-center justify-center gap-2 shadow transition transform active:scale-95">
-            <span>💬 WhatsApp Order to Thoe (+27 64 017 7796)</span>
-          </button>
-          <a href="tel:+27640177796" class="w-full py-3 px-5 rounded-2xl bg-[#efe6d8] hover:bg-[#e4d6c3] border border-[#cfb99d] text-[#2b1d14] font-extrabold text-sm flex items-center justify-center gap-2 transition">
-            <span>📞 Call Thoe: +27 64 017 7796</span>
-          </a>
-        </div>
+        <button onclick="placeCodOrderOnSite()" class="w-full py-4 px-5 rounded-2xl luxe-btn font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg transition transform active:scale-95">
+          <span>✅ Place COD Order Now (On Website)</span>
+        </button>
       </div>
     </div>
   </section>
@@ -344,25 +411,25 @@
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
       <div>
         <span class="font-luxury text-2xl font-bold brown-gradient-text tracking-widest">MANKONJENI ATELIER</span>
-        <p class="text-xs text-[#6b5344] mt-1">Home Delivery across Johannesburg, Soweto, Bez Valley & Surrounds • Contact: +27 64 017 7796 (Thoe)</p>
+        <p class="text-xs text-[#6b5344] mt-1">Cash on Delivery (COD) across Johannesburg, Soweto, Bez Valley & Surrounds • Thoe Dispatch Line: +27 64 017 7796</p>
       </div>
       <div class="flex flex-wrap justify-center gap-2.5">
+        <button onclick="redirectToPage('cart')" class="px-4 py-2 rounded-full luxe-btn text-xs font-extrabold transition">🛍️ Checkout Cart (<span class="cart-count-badge">0</span>)</button>
         <a href="tel:+27640177796" class="px-4 py-2 rounded-full bg-[#fffdf9] hover:bg-[#e4d6c3] border border-[#cfb99d] text-xs font-bold text-[#2b1d14] transition">📞 +27 64 017 7796 (Thoe)</a>
-        <a href="https://wa.me/27640177796" target="_blank" rel="noopener" class="px-4 py-2 rounded-full luxe-btn text-xs font-extrabold transition">💬 WhatsApp Thoe</a>
       </div>
     </div>
   </footer>
 
   <!-- Mobile Portrait Bottom Action Bar -->
   <div class="fixed bottom-0 inset-x-0 z-50 md:hidden bg-[#faf6f0]/90 backdrop-blur-lg border-t border-[#d7c3a8] px-3 py-2 grid grid-cols-3 gap-2">
-    <a href="tel:+27640177796" class="bg-[#efe6d8] border border-[#cfb99d] text-[#2b1d14] font-bold text-xs py-2.5 rounded-xl flex items-center justify-center gap-1">
-      <span>📞</span> Call Thoe
-    </a>
-    <a href="https://wa.me/27640177796?text=Hello%20Thoe!%20I%20want%20to%20order%20from%20Mankonjeni%20Atelier." target="_blank" rel="noopener" class="bg-[#8b5a2b] text-[#fffdf9] font-extrabold text-xs py-2.5 rounded-xl flex items-center justify-center gap-1">
-      <span>💬</span> WhatsApp
-    </a>
+    <button onclick="redirectToPage('home')" class="bg-[#efe6d8] border border-[#cfb99d] text-[#2b1d14] font-bold text-xs py-2.5 rounded-xl flex items-center justify-center gap-1">
+      <span>🏠</span> Home
+    </button>
+    <button onclick="redirectToPage('perfumes')" class="bg-[#fffdf9] border border-[#cfb99d] text-[#2b1d14] font-bold text-xs py-2.5 rounded-xl flex items-center justify-center gap-1">
+      <span>✨</span> Perfumes
+    </button>
     <button onclick="redirectToPage('cart')" class="luxe-btn font-extrabold text-xs py-2.5 rounded-xl flex items-center justify-center gap-1">
-      <span>🛍️</span> Cart (<span class="cart-count-badge">0</span>)
+      <span>🛍️</span> COD Cart (<span class="cart-count-badge">0</span>)
     </button>
   </div>
 
@@ -527,15 +594,16 @@
       requestAnimationFrame(drawFrame);
     })();
 
-    const PHONE_THOE = '27640177796';
-    const CART_STORAGE_KEY = 'mankonjeni_atelier_cart_zar_v6';
+    const THOE_DISPATCH_PHONE = '+27 64 017 7796';
+    const CART_STORAGE_KEY = 'mankonjeni_atelier_cart_zar_v7';
+    const ORDERS_STORAGE_KEY = 'mankonjeni_atelier_cod_orders_v1';
 
     const DEPARTMENT_PAGES = {
       'perfumes': {
         pageId: 'page-perfumes',
         title: 'Perfumes Page',
         badge: 'MEN & WOMEN GLASS PERFUMES & HIGH-CONCENTRATION OIL PERFUMES',
-        overview: 'Full fragrance catalog for men and women featuring heavy glass flacons, Eau de Parfum sprays, and high-concentration perfume oils (attar & oil extracts) with rich top, heart, and base notes—home delivered across Johannesburg, Soweto, Bez Valley & surrounding suburbs.',
+        overview: 'Full fragrance catalog for men and women featuring heavy glass flacons, Eau de Parfum sprays, and high-concentration perfume oils (attar & oil extracts) with rich top, heart, and base notes—Cash on Delivery across Johannesburg, Soweto, Bez Valley & surrounding suburbs.',
         scaleTitle: 'Bottle Size & Scent Longevity Scale (ml)',
         scaleUnit: 'ml Flacon',
         minVal: 15,
@@ -567,7 +635,7 @@
         pageId: 'page-smart-watches',
         title: 'Smart Watches Page',
         badge: 'QAGSFLC UNISEX SMART SPORTS WATCH & WEARABLE CATALOG',
-        overview: 'Featured QAGSFLC Unisex Smart Sports Watch (from your screenshot—wireless call & message notifications, pedometer, calorie & distance tracking, multiple sports modes, music control, remote camera, alarm reminder, 180mAh battery & USB charging) plus a full wearable catalog for everyday fitness and holiday gifting.',
+        overview: 'Featured QAGSFLC Unisex Smart Sports Watch (wireless call & message notifications, pedometer, calorie & distance tracking, multiple sports modes, music control, remote camera, alarm reminder, 180mAh battery & USB charging) plus a full wearable catalog for everyday fitness and holiday gifting.',
         scaleTitle: 'Strap / Wrist Fit & Battery Tier Scale (mm)',
         scaleUnit: 'mm Case / Strap',
         minVal: 38,
@@ -592,7 +660,7 @@
         pageId: 'page-fashion-apparel',
         title: 'Fashion & Tops Page',
         badge: 'WOMEN’S RHINESTONE CAMISOLE TOPS & AESTHETIC APPAREL CATALOG',
-        overview: 'Featured Women’s Casual Sleeveless Square Neck Rhinestone Camisole Top in Slim Fit Summer White (from your screenshot) expanded into a full fashion & apparel catalog of rhinestone camisoles, square-neck tops, summer aesthetics, and coordinating pieces.',
+        overview: 'Featured Women’s Casual Sleeveless Square Neck Rhinestone Camisole Top in Slim Fit Summer White expanded into a full fashion & apparel catalog of rhinestone camisoles, square-neck tops, summer aesthetics, and coordinating pieces.',
         scaleTitle: 'Size & Fit Measurement Scale (US/EU Size Index)',
         scaleUnit: ' Size (XS=2 to XXL=12)',
         minVal: 2,
@@ -720,7 +788,7 @@
         pageId: 'page-herbal-medication',
         title: 'Herbal Medication Page',
         badge: 'COMPLETE HERBAL & BOTANICAL WELLNESS CATALOG',
-        overview: 'Traditional and botanical herbal preparations, tonics, teas, infusions, and wellness blends curated by Mankonjeni with clear dosage guidance and home delivery.',
+        overview: 'Traditional and botanical herbal preparations, tonics, teas, infusions, and wellness blends curated by Mankonjeni with clear dosage guidance and Cash on Delivery.',
         scaleTitle: 'Bottle / Infusion Volume Measurement Scale (ml)',
         scaleUnit: 'ml Volume',
         minVal: 100,
@@ -777,6 +845,7 @@
     });
 
     let cart = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || '[]');
+    let placedOrders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
 
     function computeItemPrice(basePrice, pageKey, scaleVal) {
       const cfg = DEPARTMENT_PAGES[pageKey];
@@ -795,7 +864,7 @@
             <h2 class="font-luxury text-2xl sm:text-3xl font-bold text-[#2b1d14] mt-3">${cfg.title}</h2>
             <p class="text-xs sm:text-sm text-[#3d291c] mt-2 leading-relaxed">${cfg.overview}</p>
             <p class="text-[11px] text-[#6f4524] mt-3 bg-[#fffdf9]/85 p-3 rounded-xl border border-[#dfd0bc] font-semibold">
-              Includes: ${cfg.products.length} catalog entries, detailed specs & notes, ${cfg.scaleTitle}, ZAR prices & Cart redirect.
+              Includes: ${cfg.products.length} catalog entries • ${cfg.scaleTitle} • ZAR pricing • Cash on Delivery checkout.
             </p>
           </div>
           <button onclick="redirectToPage('${key}')" class="mt-5 w-full py-3 rounded-xl luxe-btn font-extrabold text-xs uppercase tracking-wider shadow transition">
@@ -817,18 +886,16 @@
               <h2 class="font-luxury text-3xl sm:text-5xl font-bold text-[#2b1d14]">${cfg.title}</h2>
             </div>
             <div class="flex items-center gap-2">
-              <a href="tel:+27640177796" class="bg-[#fffdf9]/90 hover:bg-[#e4d6c3] border border-[#cfb99d] text-[#2b1d14] text-xs font-bold px-3.5 py-2.5 rounded-xl">📞 Call Thoe</a>
               <button onclick="redirectToPage('cart')" class="luxe-btn text-xs font-extrabold px-4 py-2.5 rounded-xl shadow">
-                🛍️ Cart (<span class="cart-count-badge">${getCartQty()}</span>)
+                🛍️ Cart & COD (<span class="cart-count-badge">${getCartQty()}</span>)
               </button>
             </div>
           </div>
 
-          <!-- Dedicated Explanation Banner -->
           <div class="glass-luxe rounded-3xl p-5 sm:p-6 mb-6">
             <p class="text-sm sm:text-base text-[#3d291c] leading-relaxed">${cfg.overview}</p>
             <p class="text-xs text-[#6f4524] font-semibold mt-2">
-              🚚 Home delivery available across Johannesburg, Soweto, Bez Valley & surrounding areas • Contact Thoe on +27 64 017 7796.
+              💵 Cash on Delivery (COD) across Johannesburg, Soweto, Bez Valley & surrounding areas • Dispatched by Thoe (${THOE_DISPATCH_PHONE}).
             </p>
           </div>
 
@@ -896,7 +963,6 @@
             </div>
           </div>
 
-          <!-- Full Catalog Grid for This Page -->
           <h3 class="font-luxury text-2xl sm:text-3xl font-bold text-[#2b1d14] mb-4">${cfg.title} — Full Catalog & ZAR Prices (${cfg.products.length})</h3>
           <div id="dept-items-${key}" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
         `;
@@ -960,14 +1026,14 @@
 
             <div>
               <div class="cream-card rounded-2xl p-3.5 mb-4 flex items-baseline justify-between">
-                <span class="text-xs text-[#6b5344] font-semibold">Price (ZAR):</span>
+                <span class="text-xs text-[#6b5344] font-semibold">COD Price (ZAR):</span>
                 <span class="font-luxury text-3xl font-bold brown-gradient-text">R${price.toLocaleString()}</span>
               </div>
               <button
                 onclick="addItemToCartAndRedirect('${cfg.title.replace(' Page', '')}', '${prod.name.replace(/'/g, "\\'")}', '${specSummary.replace(/'/g, "\\'")}', ${price})"
                 class="w-full py-3 rounded-xl luxe-btn font-extrabold text-xs uppercase tracking-wider shadow transition transform active:scale-95"
               >
-                + Add to Cart
+                + Add to Cart & Checkout
               </button>
             </div>
           </div>
@@ -975,7 +1041,7 @@
       }).join('');
     }
 
-    // Cart Functions
+    // ==================== CART & ON-SITE COD CHECKOUT ====================
     function getCartQty() {
       return cart.reduce((sum, item) => sum + item.qty, 0);
     }
@@ -983,6 +1049,11 @@
     function saveCartState() {
       localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
       updateCartUI();
+    }
+
+    function saveOrdersState() {
+      localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(placedOrders));
+      renderPlacedOrderSlip();
     }
 
     function addItemToCartAndRedirect(department, name, specs, price) {
@@ -1013,6 +1084,147 @@
       saveCartState();
     }
 
+    function placeCodOrderOnSite() {
+      const errEl = document.getElementById('checkout-error-msg');
+      errEl.classList.add('hidden');
+      errEl.textContent = '';
+
+      if (!cart.length) {
+        errEl.textContent = 'Your cart is empty. Please add at least one product or booking before placing a COD order.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const customerName = document.getElementById('checkout-full-name').value.trim();
+      const customerPhone = document.getElementById('checkout-phone').value.trim();
+      const deliveryZone = document.getElementById('checkout-zone').value;
+      const streetAddress = document.getElementById('checkout-street-address').value.trim();
+      const notes = document.getElementById('checkout-notes').value.trim() || 'None';
+      const paymentMode = 'Cash on Delivery (COD)';
+
+      if (!customerName || !customerPhone || !streetAddress) {
+        errEl.textContent = 'Please fill in your Full Name, Phone Number, and Street Address so Thoe can deliver your Cash on Delivery order.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const totalQty = getCartQty();
+      const totalZar = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const orderId = 'MK-' + Math.floor(100000 + Math.random() * 900000);
+      const timestamp = new Date().toLocaleString('en-ZA', { dateStyle: 'medium', timeStyle: 'short' });
+
+      const newOrder = {
+        orderId,
+        timestamp,
+        customerName,
+        customerPhone,
+        deliveryZone,
+        streetAddress,
+        notes,
+        paymentMode,
+        dispatchTo: `Thoe (${THOE_DISPATCH_PHONE})`,
+        totalQty,
+        totalZar,
+        items: cart.map(i => ({ ...i }))
+      };
+
+      placedOrders.unshift(newOrder);
+      cart = [];
+      saveCartState();
+      saveOrdersState();
+    }
+
+    function formatThoeDispatchText(order) {
+      const lines = [
+        `MANKONJENI ATELIER — NEW COD ORDER (${order.orderId})`,
+        `Date/Time: ${order.timestamp}`,
+        `Dispatch To: ${order.dispatchTo}`,
+        `----------------------------------------`,
+        `CUSTOMER DETAILS:`,
+        `Name: ${order.customerName}`,
+        `Phone: ${order.customerPhone}`,
+        `Delivery Zone: ${order.deliveryZone}`,
+        `Delivery Address: ${order.streetAddress}`,
+        `Notes / Event Date: ${order.notes}`,
+        `Mode of Payment: ${order.paymentMode}`,
+        `----------------------------------------`,
+        `ORDERED ITEMS:`
+      ];
+      order.items.forEach((it, idx) => {
+        lines.push(`${idx + 1}. [${it.department}] ${it.name} | ${it.specs} | Qty: ${it.qty} | R${(it.price * it.qty).toLocaleString()}`);
+      });
+      lines.push(`----------------------------------------`);
+      lines.push(`Total Items: ${order.totalQty} | Total COD Amount: R${order.totalZar.toLocaleString()}`);
+      return lines.join('\n');
+    }
+
+    function copyOrderSlip(orderId) {
+      const ord = placedOrders.find(o => o.orderId === orderId);
+      if (!ord) return;
+      const text = formatThoeDispatchText(ord);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      const btn = document.getElementById(`copy-slip-btn-${orderId}`);
+      if (btn) {
+        btn.textContent = '✓ Order Slip Copied';
+        setTimeout(() => { btn.textContent = '📋 Copy Order Details for Thoe'; }, 2200);
+      }
+    }
+
+    function renderPlacedOrderSlip() {
+      const container = document.getElementById('placed-order-slip-container');
+      if (!container) return;
+
+      if (!placedOrders.length) {
+        container.innerHTML = '';
+        return;
+      }
+
+      const latest = placedOrders[0];
+      container.innerHTML = `
+        <div class="cream-card rounded-2xl p-5 sm:p-6 border-2 border-[#a47148] space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#e4d6c3] pb-3">
+            <div>
+              <span class="text-[10px] uppercase tracking-wider bg-[#8b5a2b] text-[#fffdf9] px-3 py-1 rounded-full font-extrabold">
+                ORDER CONFIRMED ON WEBSITE • NO REDIRECT
+              </span>
+              <h4 class="font-luxury text-2xl sm:text-3xl font-bold text-[#2b1d14] mt-1">
+                Order #${latest.orderId} — Ready for Thoe (${THOE_DISPATCH_PHONE})
+              </h4>
+            </div>
+            <button id="copy-slip-btn-${latest.orderId}" onclick="copyOrderSlip('${latest.orderId}')" class="bg-[#efe6d8] hover:bg-[#e4d6c3] border border-[#cfb99d] text-[#2b1d14] text-xs font-extrabold px-3.5 py-2 rounded-xl transition">
+              📋 Copy Order Details for Thoe
+            </button>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3 text-xs text-[#3d291c] bg-[#faf6f0] p-4 rounded-xl border border-[#e4d6c3]">
+            <div><strong>Customer Name:</strong> ${latest.customerName}</div>
+            <div><strong>Customer Phone:</strong> ${latest.customerPhone}</div>
+            <div><strong>Delivery Zone:</strong> ${latest.deliveryZone}</div>
+            <div><strong>Mode of Payment:</strong> <span class="font-extrabold text-[#6f4524]">${latest.paymentMode}</span></div>
+            <div class="sm:col-span-2"><strong>Delivery Address:</strong> ${latest.streetAddress}</div>
+            <div class="sm:col-span-2"><strong>Notes / Event Date:</strong> ${latest.notes}</div>
+            <div class="sm:col-span-2"><strong>Dispatch Contact:</strong> ${latest.dispatchTo} • <strong>Placed:</strong> ${latest.timestamp}</div>
+          </div>
+
+          <div class="space-y-1.5">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-[#6f4524]">Order Breakdown (ZAR)</p>
+            ${latest.items.map(it => `
+              <div class="flex justify-between text-xs bg-[#fffdf9] px-3.5 py-2 rounded-xl border border-[#e4d6c3]">
+                <span><strong>${it.name}</strong> (${it.specs}) × ${it.qty}</span>
+                <strong class="text-[#2b1d14]">R${(it.price * it.qty).toLocaleString()}</strong>
+              </div>
+            `).join('')}
+            <div class="flex justify-between items-baseline pt-2 border-t border-[#e4d6c3]">
+              <span class="text-xs font-extrabold text-[#4a3525]">Total Cash on Delivery (COD):</span>
+              <span class="font-luxury text-3xl font-bold brown-gradient-text">R${latest.totalZar.toLocaleString()}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     function updateCartUI() {
       const totalQty = getCartQty();
       document.querySelectorAll('.cart-count-badge').forEach(el => {
@@ -1027,8 +1239,8 @@
       if (!cart.length) {
         listEl.innerHTML = `
           <div class="cream-card border-dashed rounded-2xl p-8 text-center space-y-3">
-            <p class="text-sm font-bold text-[#2b1d14]">Your cart is empty.</p>
-            <p class="text-xs text-[#6b5344]">Redirect to any page below to pick a scale setting, read product details, and add items:</p>
+            <p class="text-sm font-bold text-[#2b1d14]">Your checkout bag is currently empty.</p>
+            <p class="text-xs text-[#6b5344]">Browse any dedicated category page to add products or bookings for Cash on Delivery:</p>
             <div class="flex flex-wrap justify-center gap-2 pt-2 text-xs font-bold">
               <button onclick="redirectToPage('perfumes')" class="luxe-btn px-3.5 py-2 rounded-xl">Perfumes</button>
               <button onclick="redirectToPage('smart-watches')" class="bg-[#efe6d8] border border-[#cfb99d] text-[#2b1d14] px-3.5 py-2 rounded-xl">Smart Watches</button>
@@ -1075,38 +1287,6 @@
 
       qtyEl.textContent = totalQty;
       totalEl.textContent = `R${grandTotal.toLocaleString()}`;
-    }
-
-    function sendCartToThoeWhatsApp() {
-      if (!cart.length) {
-        alert('Your cart is empty. Please add an item or booking first.');
-        return;
-      }
-      const name = document.getElementById('order-customer-name').value.trim() || 'Customer';
-      const area = document.getElementById('order-delivery-area').value;
-      const notes = document.getElementById('order-address-notes').value.trim() || 'Not provided';
-
-      let total = 0;
-      const lines = [
-        `Hello Thoe (Mankonjeni Atelier)! ✨`,
-        `Customer: ${name}`,
-        `Delivery Area: ${area}`,
-        `Address / Event Notes: ${notes}`,
-        ``,
-        `Order Items (ZAR):`
-      ];
-
-      cart.forEach(item => {
-        const lineTotal = item.price * item.qty;
-        total += lineTotal;
-        lines.push(`• [${item.department}] ${item.name} (${item.specs}) × ${item.qty} = R${lineTotal.toLocaleString()}`);
-      });
-
-      lines.push(``);
-      lines.push(`Grand Total: R${total.toLocaleString()}`);
-
-      const url = `https://wa.me/${PHONE_THOE}?text=${encodeURIComponent(lines.join('\n'))}`;
-      window.open(url, '_blank', 'noopener');
     }
 
     // Separate Page Redirect Router (?page=...)
@@ -1161,6 +1341,7 @@
     // Init
     renderAllPages();
     updateCartUI();
+    renderPlacedOrderSlip();
     renderActivePage(getCurrentPageFromUrl());
   </script>
 </body>
