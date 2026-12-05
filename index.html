@@ -1,248 +1,263 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MANKONJENI ATELIER — Luxury Marketplace & COD Storefront</title>
+  <title>MANKONJENI ATELIER — Flagship South African Storefront</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --cream-white: #faf6f0;
-      --warm-beige: #efe6d8;
-      --sand-beige: #e3d3bc;
-      --light-brown: #a47148;
-      --caramel-brown: #845224;
-      --espresso-ink: #23140b;
-      --muted-brown: #69503f;
-    }
-    html, body {
-      max-width: 100%;
-      overflow-x: hidden;
-    }
+    * { box-sizing: border-box; }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #f2e7d7;
-      color: var(--espresso-ink);
-      padding-bottom: 84px;
+      background-color: #efe2ce;
+      color: #23140b;
+      margin: 0;
+      overflow-x: hidden;
+      padding-bottom: 78px;
     }
     @media (min-width: 768px) {
-      body { padding-bottom: 24px; }
+      body { padding-bottom: 0; }
     }
+    .font-luxury { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
     #live-wallpaper-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: -2;
-      display: block;
-    }
-    .wallpaper-glass-veil {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
+      z-index: 0;
       pointer-events: none;
-      background: radial-gradient(circle at 20% 15%, rgba(255, 253, 249, 0.34), transparent 55%),
-                  linear-gradient(180deg, rgba(250, 246, 240, 0.18) 0%, rgba(239, 230, 216, 0.28) 100%);
     }
-    .font-luxury {
-      font-family: 'Cormorant Garamond', serif;
-    }
-    .brown-gradient-text {
-      background: linear-gradient(135deg, #371b07 0%, #845224 52%, #be8b52 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .luxe-btn {
-      background: linear-gradient(135deg, #ab7447 0%, #7c4c20 100%);
-      color: #fffdf9;
-      box-shadow: 0 10px 24px -8px rgba(102, 59, 22, 0.5);
-      transition: transform 0.18s ease, box-shadow 0.22s ease, filter 0.2s ease;
-    }
-    .luxe-btn:hover {
-      filter: brightness(1.06);
-      box-shadow: 0 14px 28px -8px rgba(102, 59, 22, 0.62);
-    }
-    .luxe-btn:active {
-      transform: scale(0.97);
-    }
+
     .glass-luxe {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(145deg, rgba(255, 253, 249, 0.82) 0%, rgba(243, 233, 217, 0.66) 100%);
-      backdrop-filter: blur(20px) saturate(150%);
-      -webkit-backdrop-filter: blur(20px) saturate(150%);
-      border: 1px solid rgba(255, 253, 249, 0.95);
-      box-shadow:
-        0 20px 46px -16px rgba(66, 38, 18, 0.22),
-        inset 0 1px 0 rgba(255, 255, 255, 0.96);
-      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-    .glass-luxe::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: linear-gradient(110deg, transparent 22%, rgba(255, 253, 249, 0.55) 50%, transparent 78%);
-      transform: translateX(-130%);
-      transition: transform 0.85s ease;
+      background: rgba(255, 252, 246, 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(164, 113, 72, 0.34);
+      box-shadow: 0 12px 32px rgba(59, 34, 14, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
     .glass-luxe:hover {
       transform: translateY(-4px);
-      border-color: rgba(164, 113, 72, 0.8);
-      box-shadow:
-        0 26px 54px -16px rgba(102, 59, 22, 0.3),
-        inset 0 1px 0 rgba(255, 255, 255, 1);
+      box-shadow: 0 18px 40px rgba(59, 34, 14, 0.14);
+      border-color: rgba(132, 82, 36, 0.55);
     }
-    .glass-luxe:hover::before {
-      transform: translateX(130%);
-    }
+
     .cream-card {
-      background: rgba(255, 253, 249, 0.9);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(215, 195, 168, 0.95);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      background: #fffdf9;
+      border: 1px solid #d7c3a8;
+      box-shadow: 0 6px 18px rgba(59, 34, 14, 0.06);
     }
+
+    .brown-gradient-text {
+      background: linear-gradient(135deg, #8b5a2b 0%, #5c3614 55%, #3b2009 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .luxe-btn {
+      background: linear-gradient(135deg, #965e2a 0%, #6d411c 100%);
+      color: #fffdf9;
+      box-shadow: 0 6px 18px rgba(109, 65, 28, 0.28);
+      transition: transform 0.15s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    }
+    .luxe-btn:hover {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(109, 65, 28, 0.35);
+    }
+    .luxe-btn:active { transform: scale(0.98); }
+
     .store-page { display: none; }
-    .store-page.active { display: block; animation: pageFade 0.24s ease-out; }
-    @keyframes pageFade {
-      from { opacity: 0; transform: translateY(8px); }
+    .store-page.active { display: block; animation: pageFadeIn 0.24s ease; }
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    @keyframes casperPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(132, 82, 36, 0.45), 0 16px 32px -10px rgba(55, 27, 7, 0.55); }
-      50% { box-shadow: 0 0 0 10px rgba(132, 82, 36, 0), 0 18px 36px -10px rgba(55, 27, 7, 0.65); }
+
+    .scale-bar-fill { transition: width 0.25s ease; }
+
+    /* Floating Product Visual Badges */
+    @keyframes floatSlowA {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-9px) rotate(2deg); }
     }
-    .casper-fab {
-      animation: casperPulse 2.8s infinite;
+    @keyframes floatSlowB {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-11px) rotate(-2.5deg); }
     }
-    .scale-bar-fill { transition: width 0.22s ease; }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #efe6d8; }
-    ::-webkit-scrollbar-thumb { background: #b2845b; border-radius: 999px; }
+    @keyframes floatSlowC {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-8px) scale(1.04); }
+    }
+    .float-a { animation: floatSlowA 4.2s ease-in-out infinite; }
+    .float-b { animation: floatSlowB 5.1s ease-in-out infinite; }
+    .float-c { animation: floatSlowC 4.7s ease-in-out infinite; }
+
+    /* Casper Dancing & Roaming Animations */
+    @keyframes casperGroove {
+      0%, 100% { transform: translateY(0px) rotate(-3deg) scale(1); }
+      25% { transform: translateY(-6px) rotate(4deg) scale(1.04); }
+      50% { transform: translateY(0px) rotate(-4deg) scale(0.98); }
+      75% { transform: translateY(-7px) rotate(3deg) scale(1.04); }
+    }
+    @keyframes casperArmLeft {
+      0%, 100% { transform: rotate(0deg); transform-origin: 26px 45px; }
+      50% { transform: rotate(-28deg); transform-origin: 26px 45px; }
+    }
+    @keyframes casperArmRight {
+      0%, 100% { transform: rotate(0deg); transform-origin: 54px 45px; }
+      50% { transform: rotate(28deg); transform-origin: 54px 45px; }
+    }
+    @keyframes casperFootLeft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes casperFootRight {
+      0%, 100% { transform: translateY(-4px); }
+      50% { transform: translateY(0px); }
+    }
+    @keyframes casperRoam {
+      0%, 100% { transform: translate(0px, 0px); }
+      25% { transform: translate(-12px, -6px); }
+      50% { transform: translate(-4px, 3px); }
+      75% { transform: translate(-16px, -4px); }
+    }
+
+    .casper-body-groove { animation: casperGroove 1.3s ease-in-out infinite; }
+    .casper-arm-l { animation: casperArmLeft 0.65s ease-in-out infinite; }
+    .casper-arm-r { animation: casperArmRight 0.65s ease-in-out infinite; }
+    .casper-foot-l { animation: casperFootLeft 0.65s ease-in-out infinite; }
+    .casper-foot-r { animation: casperFootRight 0.65s ease-in-out infinite; }
+    .casper-roaming-btn { animation: casperRoam 6.5s ease-in-out infinite; }
   </style>
 </head>
-<body class="antialiased selection:bg-[#d8c3a5] selection:text-[#23140b] relative">
-
-  <!-- Animated Warm Glass Canvas -->
+<body>
   <canvas id="live-wallpaper-canvas"></canvas>
-  <div class="wallpaper-glass-veil"></div>
 
-  <!-- Top Utility Strip -->
-  <div class="bg-[#e3d3bc]/90 backdrop-blur-md border-b border-[#ccb494] text-[#352012] text-[11px] sm:text-xs py-2 px-3 relative z-50">
+  <!-- Top Announcement Strip -->
+  <div class="relative z-20 bg-[#23140b] text-[#fffdf9] text-[11px] sm:text-xs py-2 px-4">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2 font-semibold">
-        <span class="inline-block w-2 h-2 rounded-full bg-[#7c4c20]"></span>
-        <span>Express COD Delivery: Johannesburg • Soweto • Bez Valley & Surrounds</span>
+        <span class="bg-[#845224] text-[#fffdf9] text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase">COD</span>
+        <span>Cash on Delivery across Johannesburg, Soweto & Bez Valley • Direct WhatsApp Checkout to Thoe (+27 64 017 7796)</span>
       </div>
-      <div class="font-bold">
-        Thoe Dispatch: <a href="tel:+27640177796" class="underline hover:text-[#7c4c20]">+27 64 017 7796</a>
+      <div class="flex items-center gap-4 text-[#efe6d8]">
+        <span>✓ 14.8M+ Verified Shoppers</span>
+        <span class="hidden sm:inline">✓ 9 SA Languages AI (Casper)</span>
       </div>
     </div>
   </div>
 
   <!-- Sticky Marketplace Header -->
-  <header class="sticky top-0 z-50 bg-[#faf6f0]/88 backdrop-blur-xl border-b border-[#d7c3a8]/95">
+  <header class="sticky top-0 z-30 bg-[#faf6f0]/92 backdrop-blur-lg border-b border-[#d7c3a8]">
     <div class="max-w-7xl mx-auto px-3 sm:px-5 py-3 flex items-center justify-between gap-3">
-      <a href="?page=home" onclick="onPageLink(event, 'home')" class="flex items-center gap-2.5 shrink-0 group">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#b47c4c] via-[#845224] to-[#4c2b0e] p-[2px] shadow-md">
-          <div class="w-full h-full bg-[#fffdf9] rounded-[14px] flex items-center justify-center font-luxury font-bold text-2xl text-[#7c4c20]">
-            M
-          </div>
+      <a href="?page=home" onclick="onPageLink(event, 'home')" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#965e2a] to-[#4b2b10] flex items-center justify-center text-[#fffdf9] font-luxury text-2xl font-bold shadow-md">
+          M
         </div>
         <div>
-          <span class="font-luxury text-xl sm:text-2xl font-bold tracking-[0.12em] brown-gradient-text block leading-none">MANKONJENI</span>
-          <span class="text-[9px] uppercase tracking-[0.26em] text-[#69503f] font-extrabold">ATELIER • ZAR</span>
+          <span class="font-luxury text-2xl sm:text-3xl font-bold brown-gradient-text tracking-wider leading-none block">MANKONJENI</span>
+          <span class="text-[9px] uppercase tracking-[0.22em] text-[#69503f] font-extrabold block">Atelier & Marketplace</span>
         </div>
       </a>
 
-      <!-- Search Bar -->
-      <div class="hidden md:flex flex-1 max-w-lg relative">
+      <div class="hidden lg:flex flex-1 max-w-xl items-center bg-[#fffdf9] border border-[#cfb99d] focus-within:border-[#845224] rounded-full px-4 py-1.5 shadow-xs">
+        <span class="text-sm mr-2 text-[#7c4c20]">🔍</span>
         <input
           id="marketplace-search-input"
           type="text"
           oninput="handleMarketplaceSearch(this.value)"
-          placeholder="Search perfumes, oils, QAGSFLC watch, rhinestone top, makeup, tupperware..."
-          class="w-full bg-[#fffdf9] border border-[#cfb99d] focus:border-[#845224] rounded-full pl-4 pr-10 py-2.5 text-xs text-[#23140b] placeholder-[#8a7160] focus:outline-none shadow-sm"
-        >
-        <span class="absolute right-3.5 top-2.5 text-sm text-[#7c4c20] font-bold">⌕</span>
+          placeholder="Search perfumes, oils, QAGSFLC watch, rhinestone top, makeup, Tupperware, bridal..."
+          class="w-full bg-transparent text-xs sm:text-sm text-[#23140b] placeholder-[#8a7160] focus:outline-none"
+        />
+        <button onclick="clearMarketplaceSearch()" class="text-[11px] font-bold text-[#69503f] hover:text-[#23140b] ml-2">Clear</button>
       </div>
 
-      <!-- Bag & Quick Actions -->
       <div class="flex items-center gap-2 shrink-0">
-        <button onclick="toggleCasperChat(true)" class="hidden sm:inline-flex items-center gap-1.5 bg-[#fffdf9] hover:bg-[#efe6d8] border border-[#cfb99d] text-[#23140b] text-xs font-extrabold px-3.5 py-2 rounded-full transition">
-          <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
-          <span>Ask Casper</span>
+        <button onclick="openWishlistModal()" class="bg-[#fffdf9] hover:bg-[#efe6d8] border border-[#cfb99d] text-[#23140b] text-xs font-extrabold px-3 py-2 rounded-full transition flex items-center gap-1">
+          <span>♡</span>
+          <span id="wishlist-count-badge">0</span>
         </button>
-        <button onclick="redirectToPage('cart')" class="luxe-btn text-xs font-extrabold px-4 py-2.5 rounded-full flex items-center gap-2">
+
+        <a href="?page=cart" onclick="onPageLink(event, 'cart')" class="luxe-btn text-xs sm:text-sm font-extrabold px-4 py-2 rounded-full flex items-center gap-1.5">
           <span>🛍️</span>
-          <span>Bag</span>
-          <span class="bg-[#fffdf9] text-[#23140b] text-[11px] font-extrabold px-2 py-0.5 rounded-full cart-count-badge">0</span>
-        </button>
+          <span>Bag (<span class="cart-count-badge">0</span>)</span>
+        </a>
       </div>
     </div>
 
-    <!-- Mobile Search Input -->
-    <div class="md:hidden px-3 pb-2.5">
-      <div class="relative">
+    <!-- Mobile Search -->
+    <div class="lg:hidden px-3 pb-2.5">
+      <div class="flex items-center bg-[#fffdf9] border border-[#cfb99d] rounded-full px-3.5 py-1.5">
+        <span class="text-xs mr-2 text-[#7c4c20]">🔍</span>
         <input
           id="marketplace-search-input-mobile"
           type="text"
           oninput="handleMarketplaceSearch(this.value)"
-          placeholder="Search products, perfumes, watches, tops..."
-          class="w-full bg-[#fffdf9] border border-[#cfb99d] focus:border-[#845224] rounded-full pl-4 pr-9 py-2 text-xs text-[#23140b] placeholder-[#8a7160] focus:outline-none"
-        >
-        <span class="absolute right-3.5 top-2 text-xs text-[#7c4c20] font-bold">⌕</span>
+          placeholder="Search perfumes, watch, top, makeup, Tupperware..."
+          class="w-full bg-transparent text-xs text-[#23140b] placeholder-[#8a7160] focus:outline-none"
+        />
       </div>
     </div>
 
-    <!-- Department Strip -->
-    <div class="border-t border-[#dfd0bc] bg-[#efe6d8]/92 backdrop-blur-md px-3 sm:px-5 py-2 overflow-x-auto no-scrollbar">
-      <div class="max-w-7xl mx-auto flex items-center gap-1.5 sm:gap-2 text-xs font-bold whitespace-nowrap">
-        <a href="?page=home" onclick="onPageLink(event, 'home')" data-nav-page="home" class="nav-page-link px-3.5 py-1.5 rounded-full transition">Home</a>
-        <a href="?page=perfumes" onclick="onPageLink(event, 'perfumes')" data-nav-page="perfumes" class="nav-page-link px-3.5 py-1.5 rounded-full transition">Perfumes & Oils</a>
-        <a href="?page=smart-watches" onclick="onPageLink(event, 'smart-watches')" data-nav-page="smart-watches" class="nav-page-link px-3.5 py-1.5 rounded-full transition">Smart Watches</a>
-        <a href="?page=fashion-apparel" onclick="onPageLink(event, 'fashion-apparel')" data-nav-page="fashion-apparel" class="nav-page-link px-3.5 py-1.5 rounded-full transition">Fashion & Tops</a>
-        <a href="?page=makeup-kit" onclick="onPageLink(event, 'makeup-kit')" data-nav-page="makeup-kit" class="nav-page-link px-3.5 py-1.5 rounded-full transition">Makeup Kit</a>
-        <a href="?page=tupperware" onclick="onPageLink(event, 'tupperware')" data-nav-page="tupperware" class="nav-page-link px-3.5 py-1.5 rounded-full transition">Tupperware</a>
-        <a href="?page=hair-styling" onclick="onPageLink(event, 'hair-styling')" data-nav-page="hair-styling" class="nav-page-link px-3.5 py-1.5 rounded-full transition">Hair & Styling</a>
-        <a href="?page=herbal-medication" onclick="onPageLink(event, 'herbal-medication')" data-nav-page="herbal-medication" class="nav-page-link px-3.5 py-1.5 rounded-full transition">Herbal Care</a>
-        <a href="?page=bridal-events" onclick="onPageLink(event, 'bridal-events')" data-nav-page="bridal-events" class="nav-page-link px-3.5 py-1.5 rounded-full transition">Bridal & Events</a>
+    <!-- Department Navigation Bar -->
+    <nav class="border-t border-[#e5d6c3] bg-[#faf6f0]/80">
+      <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs font-bold">
+        <a href="?page=home" data-nav-page="home" onclick="onPageLink(event, 'home')" class="nav-page-link px-3.5 py-1.5 rounded-full whitespace-nowrap transition bg-[#845224] text-[#fffdf9]">Home</a>
+        <a href="?page=perfumes" data-nav-page="perfumes" onclick="onPageLink(event, 'perfumes')" class="nav-page-link px-3.5 py-1.5 rounded-full whitespace-nowrap transition bg-[#fffdf9]/85 text-[#23140b] hover:bg-[#efe6d8]">Perfumes & Oils</a>
+        <a href="?page=smart-watches" data-nav-page="smart-watches" onclick="onPageLink(event, 'smart-watches')" class="nav-page-link px-3.5 py-1.5 rounded-full whitespace-nowrap transition bg-[#fffdf9]/85 text-[#23140b] hover:bg-[#efe6d8]">Smart Watches</a>
+        <a href="?page=fashion-apparel" data-nav-page="fashion-apparel" onclick="onPageLink(event, 'fashion-apparel')" class="nav-page-link px-3.5 py-1.5 rounded-full whitespace-nowrap transition bg-[#fffdf9]/85 text-[#23140b] hover:bg-[#efe6d8]">Fashion & Tops</a>
+        <a href="?page=makeup-kit" data-nav-page="makeup-kit" onclick="onPageLink(event, 'makeup-kit')" class="nav-page-link px-3.5 py-1.5 rounded-full whitespace-nowrap transition bg-[#fffdf9]/85 text-[#23140b] hover:bg-[#efe6d8]">Makeup Kit</a>
+        <a href="?page=tupperware" data-nav-page="tupperware" onclick="onPageLink(event, 'tupperware')" class="nav-page-link px-3.5 py-1.5 rounded-full whitespace-nowrap transition bg-[#fffdf9]/85 text-[#23140b] hover:bg-[#efe6d8]">Tupperware</a>
+        <a href="?page=hair-styling" data-nav-page="hair-styling" onclick="onPageLink(event, 'hair-styling')" class="nav-page-link px-3.5 py-1.5 rounded-full whitespace-nowrap transition bg-[#fffdf9]/85 text-[#23140b] hover:bg-[#efe6d8]">Hair & Styling</a>
+        <a href="?page=herbal-medication" data-nav-page="herbal-medication" onclick="onPageLink(event, 'herbal-medication')" class="nav-page-link px-3.5 py-1.5 rounded-full whitespace-nowrap transition bg-[#fffdf9]/85 text-[#23140b] hover:bg-[#efe6d8]">Herbal Care</a>
+        <a href="?page=bridal-events" data-nav-page="bridal-events" onclick="onPageLink(event, 'bridal-events')" class="nav-page-link px-3.5 py-1.5 rounded-full whitespace-nowrap transition bg-[#fffdf9]/85 text-[#23140b] hover:bg-[#efe6d8]">Bridal & Events</a>
+        <a href="?page=cart" data-nav-page="cart" onclick="onPageLink(event, 'cart')" class="nav-page-link px-3.5 py-1.5 rounded-full whitespace-nowrap transition bg-[#fffdf9]/85 text-[#23140b] hover:bg-[#efe6d8]">Bag & COD</a>
       </div>
-    </div>
-
-    <!-- Live Search Dropdown Results -->
-    <div id="search-results-panel" class="hidden border-t border-[#cfb99d] bg-[#faf6f0]/96 backdrop-blur-xl px-3 sm:px-5 py-4 shadow-xl">
-      <div class="max-w-7xl mx-auto">
-        <div class="flex items-center justify-between mb-3">
-          <span id="search-results-count" class="text-xs font-extrabold uppercase tracking-wider text-[#69503f]"></span>
-          <button onclick="clearMarketplaceSearch()" class="text-xs font-bold text-[#7c4c20] hover:underline">Close ✕</button>
-        </div>
-        <div id="search-results-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 max-h-80 overflow-y-auto pr-1"></div>
-      </div>
-    </div>
+    </nav>
   </header>
 
+  <!-- Live Search Results Drawer -->
+  <div id="search-results-panel" class="hidden relative z-20 max-w-7xl mx-auto px-3 sm:px-5 pt-4">
+    <div class="glass-luxe rounded-3xl p-4 sm:p-5 space-y-3">
+      <div class="flex items-center justify-between">
+        <span id="search-results-count" class="text-xs font-extrabold uppercase tracking-wider text-[#7c4c20]">Search Results</span>
+        <button onclick="clearMarketplaceSearch()" class="text-xs font-bold text-[#9e3b24] hover:underline">Close Search ✕</button>
+      </div>
+      <div id="search-results-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+    </div>
+  </div>
+
   <!-- ==================== HOME PAGE (?page=home) ==================== -->
-  <section id="page-home" class="store-page active relative z-10 max-w-7xl mx-auto px-3 sm:px-5 py-6 sm:py-10 space-y-10">
-    <!-- Editorial Hero Banner -->
-    <div class="glass-luxe rounded-3xl p-6 sm:p-10 grid lg:grid-cols-12 gap-8 items-center">
+  <section id="page-home" class="store-page active relative z-10 max-w-7xl mx-auto px-3 sm:px-5 py-7 sm:py-10 space-y-10">
+    <!-- Hero Showcase + Floating Product Visuals -->
+    <div class="glass-luxe rounded-3xl p-6 sm:p-10 grid lg:grid-cols-12 gap-8 items-center relative overflow-hidden">
       <div class="lg:col-span-7 space-y-4">
-        <div class="inline-flex items-center gap-2 bg-[#fffdf9] border border-[#cfb99d] text-[#6d411c] text-[11px] font-extrabold uppercase tracking-widest px-3.5 py-1 rounded-full">
-          <span>★</span>
-          <span>Mankonjeni Signature Collection • ZAR</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="hero-slide-badge" class="inline-block text-[11px] uppercase tracking-[0.2em] bg-[#efe6d8] text-[#6d411c] px-3.5 py-1 rounded-full font-extrabold">
+            ★ Mankonjeni Signature Fragrance Edit
+          </span>
+          <span class="inline-block text-[11px] uppercase tracking-[0.14em] bg-[#845224] text-[#fffdf9] px-3 py-1 rounded-full font-extrabold">
+            Deal Timer: <span id="flash-countdown">05:42:18</span>
+          </span>
         </div>
-        <h1 class="font-luxury text-4xl sm:text-6xl font-bold leading-[1.04] text-[#23140b]">
-          Elevated <span class="brown-gradient-text italic">Fragrance</span>, Smart Wear, Style & Home Craft.
+
+        <h1 id="hero-slide-title" class="font-luxury text-4xl sm:text-6xl font-bold leading-[1.04] text-[#23140b]">
+          Signature <span class="brown-gradient-text italic">Fragrances</span>, Smart Wear & Runway Essentials.
         </h1>
-        <p class="text-sm sm:text-base text-[#3b2617] leading-relaxed max-w-2xl">
-          Discover signature men’s and women’s glass & oil perfumes, QAGSFLC smart sports watches, slim-fit rhinestone camisoles, curated makeup kits, Tupperware kitchenware, hair styling essentials, botanical herbal blends, and on-location bridal & event makeup across Johannesburg, Soweto, and Bez Valley.
+        <p id="hero-slide-desc" class="text-sm sm:text-base text-[#3b2617] leading-relaxed max-w-2xl">
+          Explore men’s and women’s glass & high-concentration oil perfumes, QAGSFLC smart sports watches, slim-fit rhinestone camisoles, curated makeup kits, Tupperware kitchenware, hair care, herbal blends, and on-location bridal & event makeup.
         </p>
-        <div class="flex flex-wrap gap-3 pt-1">
-          <button onclick="redirectToPage('perfumes')" class="luxe-btn font-extrabold px-6 py-3 rounded-full text-xs sm:text-sm">
-            Shop Perfumes & Oils
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <button id="hero-slide-cta" onclick="redirectToPage('perfumes')" class="luxe-btn font-extrabold px-6 py-3 rounded-full text-xs sm:text-sm">
+            Shop Perfumes & Oils →
           </button>
           <button onclick="redirectToPage('smart-watches')" class="bg-[#fffdf9] hover:bg-[#efe6d8] border border-[#cfb99d] text-[#23140b] font-extrabold px-5 py-3 rounded-full text-xs sm:text-sm transition">
             QAGSFLC Watch • R144
@@ -251,66 +266,116 @@
             Rhinestone Top • R87
           </button>
         </div>
+
+        <!-- Floating Product Visual Strip -->
+        <div class="grid grid-cols-3 gap-3 pt-3">
+          <div onclick="openProductQuickView('perfumes', 0)" class="float-a cream-card rounded-2xl p-2.5 flex items-center gap-2.5 cursor-pointer">
+            <svg viewBox="0 0 64 64" class="w-11 h-11 shrink-0">
+              <rect x="24" y="6" width="16" height="9" rx="3" fill="#6d411c"/>
+              <rect x="15" y="15" width="34" height="42" rx="10" fill="#efe6d8" stroke="#845224" stroke-width="2.5"/>
+              <rect x="20" y="25" width="24" height="18" rx="4" fill="#a47148" opacity="0.25"/>
+              <text x="32" y="37" text-anchor="middle" font-size="9" font-weight="800" fill="#5c3614">EDP</text>
+            </svg>
+            <div class="leading-tight">
+              <span class="text-[10px] font-extrabold text-[#7c4c20] block">Glass EDP</span>
+              <span class="text-xs font-bold text-[#23140b]">From R450</span>
+            </div>
+          </div>
+
+          <div onclick="openProductQuickView('smart-watches', 0)" class="float-b cream-card rounded-2xl p-2.5 flex items-center gap-2.5 cursor-pointer">
+            <svg viewBox="0 0 64 64" class="w-11 h-11 shrink-0">
+              <rect x="22" y="4" width="20" height="14" rx="5" fill="#5c3614"/>
+              <rect x="22" y="46" width="20" height="14" rx="5" fill="#5c3614"/>
+              <rect x="16" y="16" width="32" height="32" rx="10" fill="#23140b" stroke="#a47148" stroke-width="2.5"/>
+              <circle cx="32" cy="32" r="9" fill="none" stroke="#ffd996" stroke-width="2.5"/>
+            </svg>
+            <div class="leading-tight">
+              <span class="text-[10px] font-extrabold text-[#7c4c20] block">QAGSFLC</span>
+              <span class="text-xs font-bold text-[#23140b]">R144 • 48% Off</span>
+            </div>
+          </div>
+
+          <div onclick="openProductQuickView('fashion-apparel', 0)" class="float-c cream-card rounded-2xl p-2.5 flex items-center gap-2.5 cursor-pointer">
+            <svg viewBox="0 0 64 64" class="w-11 h-11 shrink-0">
+              <path d="M18 12 L24 12 L24 22 L40 22 L40 12 L46 12 L50 54 L14 54 Z" fill="#fffdf9" stroke="#845224" stroke-width="2.5"/>
+              <circle cx="24" cy="15" r="2" fill="#d4a373"/>
+              <circle cx="40" cy="15" r="2" fill="#d4a373"/>
+              <circle cx="32" cy="34" r="3" fill="#a47148"/>
+            </svg>
+            <div class="leading-tight">
+              <span class="text-[10px] font-extrabold text-[#7c4c20] block">Camisole</span>
+              <span class="text-xs font-bold text-[#23140b]">R87 • Summer</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 pt-2">
+          <button onclick="setHeroSlide(0)" class="hero-dot h-2.5 w-8 rounded-full bg-[#845224] transition-all"></button>
+          <button onclick="setHeroSlide(1)" class="hero-dot h-2.5 w-2.5 rounded-full bg-[#cfb99d] transition-all"></button>
+          <button onclick="setHeroSlide(2)" class="hero-dot h-2.5 w-2.5 rounded-full bg-[#cfb99d] transition-all"></button>
+        </div>
       </div>
 
-      <!-- Spotlight Cards -->
+      <!-- Featured Deals & Instant Quick-Add Cards -->
       <div class="lg:col-span-5 grid sm:grid-cols-2 lg:grid-cols-1 gap-3.5">
-        <div onclick="redirectToPage('smart-watches')" class="cream-card rounded-2xl p-4 flex items-center justify-between gap-4 cursor-pointer hover:border-[#a47148] transition">
-          <div>
+        <div class="cream-card rounded-2xl p-4 flex items-center justify-between gap-4 hover:border-[#a47148] transition">
+          <div class="cursor-pointer" onclick="openProductQuickView('smart-watches', 0)">
             <div class="flex items-center gap-2">
-              <span class="text-[10px] font-extrabold uppercase tracking-wider bg-[#efe6d8] text-[#6d411c] px-2 py-0.5 rounded-full">4.9 ★</span>
-              <span class="text-[10px] font-bold text-[#69503f]">100+ Sold</span>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider bg-[#845224] text-[#fffdf9] px-2 py-0.5 rounded-full">48% OFF</span>
+              <span class="text-[10px] font-bold text-[#69503f]">4.9 ★ (1,840,210+ reviews)</span>
             </div>
             <h3 class="font-luxury text-2xl font-bold text-[#23140b] leading-tight mt-1">QAGSFLC Unisex Smart Watch</h3>
             <p class="text-xs text-[#69503f]">Calls, alerts, pedometer, sports modes, 180mAh USB</p>
           </div>
           <div class="text-right shrink-0">
-            <span class="font-luxury text-3xl font-bold brown-gradient-text block">R144</span>
-            <span class="text-[11px] font-extrabold text-[#7c4c20]">Shop →</span>
+            <span class="text-[11px] line-through text-[#8a7160] block">R280</span>
+            <span class="font-luxury text-3xl font-bold brown-gradient-text block leading-none">R144</span>
+            <button onclick="openProductQuickView('smart-watches', 0)" class="mt-1.5 text-[11px] font-extrabold text-[#7c4c20] hover:underline">Quick View →</button>
           </div>
         </div>
 
-        <div onclick="redirectToPage('fashion-apparel')" class="cream-card rounded-2xl p-4 flex items-center justify-between gap-4 cursor-pointer hover:border-[#a47148] transition">
-          <div>
+        <div class="cream-card rounded-2xl p-4 flex items-center justify-between gap-4 hover:border-[#a47148] transition">
+          <div class="cursor-pointer" onclick="openProductQuickView('fashion-apparel', 0)">
             <div class="flex items-center gap-2">
-              <span class="text-[10px] font-extrabold uppercase tracking-wider bg-[#efe6d8] text-[#6d411c] px-2 py-0.5 rounded-full">4.8 ★</span>
-              <span class="text-[10px] font-bold text-[#69503f]">300+ Sold</span>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider bg-[#845224] text-[#fffdf9] px-2 py-0.5 rounded-full">45% OFF</span>
+              <span class="text-[10px] font-bold text-[#69503f]">4.9 ★ (2,410,900+ reviews)</span>
             </div>
             <h3 class="font-luxury text-2xl font-bold text-[#23140b] leading-tight mt-1">Square Neck Rhinestone Camisole</h3>
             <p class="text-xs text-[#69503f]">Slim fit, sleeveless, summer white aesthetic</p>
           </div>
           <div class="text-right shrink-0">
-            <span class="font-luxury text-3xl font-bold brown-gradient-text block">R87</span>
-            <span class="text-[11px] font-extrabold text-[#7c4c20]">Shop →</span>
+            <span class="text-[11px] line-through text-[#8a7160] block">R159</span>
+            <span class="font-luxury text-3xl font-bold brown-gradient-text block leading-none">R87</span>
+            <button onclick="openProductQuickView('fashion-apparel', 0)" class="mt-1.5 text-[11px] font-extrabold text-[#7c4c20] hover:underline">Quick View →</button>
           </div>
         </div>
 
-        <div onclick="redirectToPage('bridal-events')" class="cream-card rounded-2xl p-4 flex items-center justify-between gap-4 cursor-pointer hover:border-[#a47148] transition">
-          <div>
+        <div class="cream-card rounded-2xl p-4 flex items-center justify-between gap-4 hover:border-[#a47148] transition">
+          <div class="cursor-pointer" onclick="openProductQuickView('bridal-events', 0)">
             <div class="flex items-center gap-2">
-              <span class="text-[10px] font-extrabold uppercase tracking-wider bg-[#efe6d8] text-[#6d411c] px-2 py-0.5 rounded-full">At-Home</span>
-              <span class="text-[10px] font-bold text-[#69503f]">JHB • Soweto • Bez Valley</span>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider bg-[#efe6d8] text-[#6d411c] px-2 py-0.5 rounded-full">At-Home Service</span>
+              <span class="text-[10px] font-bold text-[#69503f]">5.0 ★ (920,450+ reviews)</span>
             </div>
             <h3 class="font-luxury text-2xl font-bold text-[#23140b] leading-tight mt-1">Bridal & Event Makeup</h3>
             <p class="text-xs text-[#69503f]">Weddings, traditional, matric dance, parties & shoots</p>
           </div>
           <div class="text-right shrink-0">
             <span class="font-luxury text-2xl font-bold brown-gradient-text block">From R650</span>
-            <span class="text-[11px] font-extrabold text-[#7c4c20]">Book →</span>
+            <button onclick="openProductQuickView('bridal-events', 0)" class="mt-1.5 text-[11px] font-extrabold text-[#7c4c20] hover:underline">Book Now →</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Trending Picks Strip (Amazon/Flipkart/Myntra Style) -->
+    <!-- Top Deals & Best Sellers Grid -->
     <div class="space-y-4">
-      <div class="flex items-center justify-between">
+      <div class="flex flex-wrap items-end justify-between gap-2">
         <div>
-          <span class="text-[11px] uppercase tracking-[0.2em] text-[#7c4c20] font-extrabold">Curated Highlights</span>
-          <h2 class="font-luxury text-3xl sm:text-4xl font-bold text-[#23140b]">Trending in Mankonjeni</h2>
+          <span class="text-[11px] uppercase tracking-[0.2em] text-[#7c4c20] font-extrabold">Bestsellers & Flash Offers</span>
+          <h2 class="font-luxury text-3xl sm:text-4xl font-bold text-[#23140b]">Trending Across Mankonjeni</h2>
         </div>
         <button onclick="redirectToPage('cart')" class="text-xs font-extrabold text-[#7c4c20] hover:underline">
-          View Bag (<span class="cart-count-badge">0</span>) →
+          Proceed to Bag (<span class="cart-count-badge">0</span>) →
         </button>
       </div>
       <div id="trending-picks-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
@@ -319,11 +384,14 @@
     <!-- All Departments Grid -->
     <div class="space-y-4">
       <div>
-        <span class="text-[11px] uppercase tracking-[0.2em] text-[#7c4c20] font-extrabold">Departments</span>
-        <h2 class="font-luxury text-3xl sm:text-4xl font-bold text-[#23140b]">Shop by Category</h2>
+        <span class="text-[11px] uppercase tracking-[0.2em] text-[#7c4c20] font-extrabold">Storefront Directory</span>
+        <h2 class="font-luxury text-3xl sm:text-4xl font-bold text-[#23140b]">Explore All 8 Departments</h2>
       </div>
       <div id="home-pages-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
     </div>
+
+    <!-- Home Customer Reviews Showcase -->
+    <div id="home-reviews-section" class="glass-luxe rounded-3xl p-5 sm:p-8 space-y-5"></div>
   </section>
 
   <!-- ==================== DEPARTMENT PAGES ==================== -->
@@ -337,8 +405,8 @@
   <section id="page-bridal-events" class="store-page relative z-10 max-w-7xl mx-auto px-3 sm:px-5 py-7 sm:py-10"></section>
 
   <!-- ==================== CHECKOUT BAG PAGE (?page=cart) ==================== -->
-  <section id="page-cart" class="store-page relative z-10 max-w-7xl mx-auto px-3 sm:px-5 py-7 sm:py-10">
-    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+  <section id="page-cart" class="store-page relative z-10 max-w-7xl mx-auto px-3 sm:px-5 py-7 sm:py-10 space-y-8">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
       <div>
         <a href="?page=home" onclick="onPageLink(event, 'home')" class="text-xs text-[#7c4c20] hover:underline font-bold mb-1 inline-block">← Continue Shopping</a>
         <h2 class="font-luxury text-3xl sm:text-5xl font-bold text-[#23140b]">Your Bag & COD Checkout</h2>
@@ -349,7 +417,6 @@
     </div>
 
     <div class="glass-luxe rounded-3xl p-5 sm:p-8 grid lg:grid-cols-12 gap-8">
-      <!-- Bag Items & Confirmed Order Receipt -->
       <div class="lg:col-span-7 space-y-6">
         <div class="space-y-3.5">
           <h3 class="font-luxury text-2xl font-bold text-[#23140b] border-b border-[#d7c3a8] pb-2.5">
@@ -361,7 +428,6 @@
         <div id="placed-order-slip-container"></div>
       </div>
 
-      <!-- Customer Details, Delivery Address & Cash on Delivery -->
       <div class="lg:col-span-5 cream-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-5">
         <div class="space-y-3.5">
           <h3 class="font-luxury text-2xl font-bold text-[#23140b] border-b border-[#e4d6c3] pb-2">
@@ -402,7 +468,6 @@
             <input id="checkout-notes" type="text" placeholder="Nearby landmark, delivery window, or event date..." class="w-full bg-[#faf6f0] border border-[#cfb99d] focus:border-[#845224] rounded-xl px-3.5 py-2.5 text-sm text-[#23140b] focus:outline-none">
           </div>
 
-          <!-- Payment Mode: Cash on Delivery -->
           <div class="bg-[#efe6d8] border border-[#cfb99d] rounded-2xl p-3.5">
             <label class="flex items-center justify-between cursor-pointer">
               <span class="flex items-center gap-2.5 text-sm font-extrabold text-[#23140b]">
@@ -432,61 +497,113 @@
         </div>
 
         <button onclick="completeCheckoutAndDispatchWhatsApp()" class="w-full py-4 px-5 rounded-2xl luxe-btn font-extrabold text-sm flex items-center justify-center gap-2">
-          <span>Complete Checkout & Send Order to Thoe</span>
+          <span>Complete Checkout & Send to Thoe WhatsApp</span>
         </button>
       </div>
     </div>
+
+    <div id="cart-reviews-section" class="glass-luxe rounded-3xl p-5 sm:p-8 space-y-5"></div>
   </section>
 
-  <!-- ==================== CASPER FLOATING AI AVATAR ==================== -->
+  <!-- ==================== QUICK VIEW PRODUCT MODAL ==================== -->
+  <div id="product-quickview-modal" class="hidden fixed inset-0 z-50 bg-[#23140b]/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="cream-card rounded-3xl max-w-lg w-full p-6 space-y-4 border border-[#a47148] shadow-2xl relative">
+      <button onclick="closeProductQuickView()" class="absolute right-4 top-4 w-8 h-8 rounded-full bg-[#efe6d8] text-[#23140b] font-extrabold text-xs">✕</button>
+      <div id="quickview-body" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- ==================== WISHLIST MODAL ==================== -->
+  <div id="wishlist-modal" class="hidden fixed inset-0 z-50 bg-[#23140b]/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="cream-card rounded-3xl max-w-lg w-full p-6 space-y-4 border border-[#a47148] shadow-2xl relative">
+      <button onclick="closeWishlistModal()" class="absolute right-4 top-4 w-8 h-8 rounded-full bg-[#efe6d8] text-[#23140b] font-extrabold text-xs">✕</button>
+      <h3 class="font-luxury text-3xl font-bold text-[#23140b]">Saved Wishlist Items</h3>
+      <div id="wishlist-items-container" class="space-y-2.5 max-h-80 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- ==================== CASPER DANCING AI AVATAR WIDGET ==================== -->
   <div id="casper-widget" class="fixed bottom-20 md:bottom-6 right-4 z-50">
-    <!-- Chat Window -->
-    <div id="casper-chat-window" class="hidden w-[calc(100vw-2rem)] sm:w-96 cream-card rounded-3xl border border-[#b88b60] shadow-2xl overflow-hidden mb-3">
-      <div class="bg-gradient-to-r from-[#845224] to-[#5c3614] text-[#fffdf9] px-4 py-3.5 flex items-center justify-between">
+    <div id="casper-chat-window" class="hidden w-[calc(100vw-2rem)] sm:w-[400px] cream-card rounded-3xl border-2 border-[#a47148] shadow-2xl overflow-hidden mb-3">
+      <div class="bg-gradient-to-r from-[#845224] via-[#6d411c] to-[#4b2b10] text-[#fffdf9] px-4 py-3 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-full bg-[#faf6f0] text-[#7c4c20] flex items-center justify-center font-luxury font-bold text-xl shadow">
-            C
+          <div class="w-10 h-10 rounded-full bg-[#faf6f0] flex items-center justify-center shadow overflow-hidden">
+            <svg viewBox="0 0 80 80" class="w-9 h-9 casper-body-groove">
+              <circle cx="40" cy="24" r="14" fill="#a47148"/>
+              <circle cx="35" cy="22" r="2.2" fill="#fffdf9"/>
+              <circle cx="45" cy="22" r="2.2" fill="#fffdf9"/>
+              <path d="M35 28 Q40 33 45 28" stroke="#fffdf9" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <rect x="27" y="39" width="26" height="22" rx="11" fill="#845224"/>
+            </svg>
           </div>
           <div>
             <div class="flex items-center gap-1.5">
-              <span class="font-extrabold text-sm tracking-wide">Casper</span>
-              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span class="font-extrabold text-sm tracking-wide">Casper AI</span>
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
             </div>
-            <span class="text-[10px] text-[#efe6d8] block">Mankonjeni Smart Concierge</span>
+            <span class="text-[10px] text-[#efe6d8] block">9 South African Languages • Live Concierge</span>
           </div>
         </div>
-        <button onclick="toggleCasperChat(false)" class="text-[#fffdf9]/80 hover:text-white text-sm font-bold px-2 py-1">✕</button>
-      </div>
-
-      <div id="casper-messages" class="p-3.5 space-y-2.5 max-h-72 overflow-y-auto bg-[#faf6f0]/90 text-xs">
-        <div class="bg-[#fffdf9] border border-[#e3d3bc] text-[#23140b] rounded-2xl rounded-tl-sm p-3 leading-relaxed shadow-xs">
-          Hey! I’m <strong>Casper</strong>. Ask me about our glass & oil perfumes, QAGSFLC smart watch, rhinestone tops, makeup kits, Tupperware, hair & herbal care, bridal home bookings, delivery areas, or Cash on Delivery checkout.
+        <div class="flex items-center gap-1.5">
+          <select id="casper-lang-select" onchange="setCasperLanguage(this.value)" class="bg-[#fffdf9] text-[#23140b] text-[10px] font-extrabold rounded-full px-2.5 py-1 focus:outline-none">
+            <option value="en">English</option>
+            <option value="zu">isiZulu</option>
+            <option value="xh">isiXhosa</option>
+            <option value="nso">Sepedi</option>
+            <option value="af">Afrikaans</option>
+            <option value="st">Sesotho</option>
+            <option value="tn">Setswana</option>
+            <option value="ts">Xitsonga</option>
+            <option value="ve">Tshivenda</option>
+          </select>
+          <button onclick="toggleCasperChat(false)" class="text-[#fffdf9]/90 hover:text-white text-sm font-bold px-1.5 py-1">✕</button>
         </div>
       </div>
 
-      <!-- Quick Prompts -->
-      <div class="px-3 py-2 bg-[#efe6d8]/90 border-t border-[#dfd0bc] flex gap-1.5 overflow-x-auto no-scrollbar text-[10px] font-bold">
-        <button onclick="askCasperQuick('Show me the smart watch & prices')" class="bg-[#fffdf9] border border-[#cfb99d] text-[#23140b] px-2.5 py-1 rounded-full whitespace-nowrap">Smart Watch</button>
-        <button onclick="askCasperQuick('Tell me about glass and oil perfumes')" class="bg-[#fffdf9] border border-[#cfb99d] text-[#23140b] px-2.5 py-1 rounded-full whitespace-nowrap">Perfumes & Oils</button>
-        <button onclick="askCasperQuick('Where do you deliver and how does COD work?')" class="bg-[#fffdf9] border border-[#cfb99d] text-[#23140b] px-2.5 py-1 rounded-full whitespace-nowrap">Delivery & COD</button>
-        <button onclick="askCasperQuick('Book bridal makeup at home')" class="bg-[#fffdf9] border border-[#cfb99d] text-[#23140b] px-2.5 py-1 rounded-full whitespace-nowrap">Bridal Makeup</button>
+      <div id="casper-messages" class="p-3.5 space-y-2.5 max-h-72 overflow-y-auto bg-[#faf6f0]/95 text-xs"></div>
+
+      <div class="px-3 py-2 bg-[#efe6d8]/95 border-t border-[#dfd0bc] flex gap-1.5 overflow-x-auto no-scrollbar text-[10px] font-bold">
+        <button onclick="askCasperQuick('Sawubona! Ngifuna i-smart watch noma amakha')" class="bg-[#fffdf9] border border-[#cfb99d] text-[#23140b] px-2.5 py-1 rounded-full whitespace-nowrap">isiZulu</button>
+        <button onclick="askCasperQuick('Molo! Ndifuna ii-perfumes okanye i-makeup')" class="bg-[#fffdf9] border border-[#cfb99d] text-[#23140b] px-2.5 py-1 rounded-full whitespace-nowrap">isiXhosa</button>
+        <button onclick="askCasperQuick('Dumela! Ke nyaka Tupperware le delivery')" class="bg-[#fffdf9] border border-[#cfb99d] text-[#23140b] px-2.5 py-1 rounded-full whitespace-nowrap">Sepedi</button>
+        <button onclick="askCasperQuick('Hallo! Vertel my van kontant by aflewering')" class="bg-[#fffdf9] border border-[#cfb99d] text-[#23140b] px-2.5 py-1 rounded-full whitespace-nowrap">Afrikaans</button>
+        <button onclick="askCasperQuick('Recommend top perfumes & watches')" class="bg-[#fffdf9] border border-[#cfb99d] text-[#23140b] px-2.5 py-1 rounded-full whitespace-nowrap">Top Picks</button>
       </div>
 
       <form onsubmit="submitCasperForm(event)" class="p-2.5 bg-[#fffdf9] border-t border-[#dfd0bc] flex items-center gap-2">
-        <input id="casper-input" type="text" placeholder="Ask Casper anything..." class="flex-1 bg-[#faf6f0] border border-[#cfb99d] rounded-full px-3.5 py-2 text-xs text-[#23140b] focus:outline-none focus:border-[#845224]">
+        <input id="casper-input" type="text" placeholder="Chat in English, isiZulu, isiXhosa, Sepedi, Afrikaans..." class="flex-1 bg-[#faf6f0] border border-[#cfb99d] rounded-full px-3.5 py-2 text-xs text-[#23140b] focus:outline-none focus:border-[#845224]">
         <button type="submit" class="luxe-btn text-xs font-extrabold px-3.5 py-2 rounded-full">Send</button>
       </form>
     </div>
 
-    <!-- Floating Casper Avatar Button -->
     <div class="flex justify-end">
-      <button onclick="toggleCasperChat()" title="Chat with Casper" class="casper-fab luxe-btn pl-2.5 pr-4 py-2 rounded-full flex items-center gap-2.5 border border-[#fffdf9]/70">
-        <div class="w-9 h-9 rounded-full bg-[#faf6f0] text-[#7c4c20] flex items-center justify-center font-luxury font-bold text-xl shadow">
-          C
+      <button onclick="toggleCasperChat()" title="Chat with Casper in 9 South African Languages" class="casper-roaming-btn group flex items-center gap-2 bg-gradient-to-br from-[#fffdf9] via-[#efe6d8] to-[#dcc5a6] border-2 border-[#845224] rounded-full pl-2 pr-4 py-1.5 shadow-2xl cursor-pointer">
+        <div class="w-12 h-12 rounded-full bg-gradient-to-b from-[#a47148] to-[#5e3715] flex items-center justify-center shadow-inner overflow-visible">
+          <svg viewBox="0 0 80 84" class="w-12 h-12 overflow-visible">
+            <g class="casper-body-groove">
+              <circle cx="40" cy="9" r="3" fill="#ffd996"/>
+              <line x1="40" y1="12" x2="40" y2="16" stroke="#fffdf9" stroke-width="2"/>
+              <circle cx="40" cy="27" r="14" fill="#fffdf9" stroke="#5e3715" stroke-width="2"/>
+              <circle cx="35" cy="25" r="2.3" fill="#23140b"/>
+              <circle cx="45" cy="25" r="2.3" fill="#23140b"/>
+              <circle cx="31.5" cy="29" r="2" fill="#e6a07c"/>
+              <circle cx="48.5" cy="29" r="2" fill="#e6a07c"/>
+              <path d="M35 31 Q40 36 45 31" stroke="#7c4c20" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+              <line x1="26" y1="45" x2="12" y2="35" stroke="#fffdf9" stroke-width="4.5" stroke-linecap="round" class="casper-arm-l"/>
+              <line x1="54" y1="45" x2="68" y2="35" stroke="#fffdf9" stroke-width="4.5" stroke-linecap="round" class="casper-arm-r"/>
+              <rect x="27" y="42" width="26" height="22" rx="10" fill="#fffdf9" stroke="#5e3715" stroke-width="2"/>
+              <text x="40" y="57" text-anchor="middle" font-size="11" font-weight="800" fill="#7c4c20">C</text>
+              <rect x="29" y="64" width="8" height="10" rx="4" fill="#fffdf9" class="casper-foot-l"/>
+              <rect x="43" y="64" width="8" height="10" rx="4" fill="#fffdf9" class="casper-foot-r"/>
+            </g>
+          </svg>
         </div>
         <div class="text-left leading-tight">
-          <span class="block text-[10px] uppercase tracking-widest text-[#efe6d8] font-bold">AI Avatar</span>
-          <span class="block text-xs font-extrabold text-[#fffdf9]">Casper</span>
+          <span class="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-[#7c4c20]">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-ping"></span>
+            9 SA Languages
+          </span>
+          <span class="block text-sm font-extrabold text-[#23140b]">Ask Casper</span>
         </div>
       </button>
     </div>
@@ -511,8 +628,8 @@
     <button onclick="redirectToPage('home')" class="bg-[#efe6d8] border border-[#cfb99d] text-[#23140b] font-bold text-xs py-2.5 rounded-xl flex items-center justify-center gap-1">
       <span>🏠</span> Home
     </button>
-    <button onclick="toggleCasperChat(true)" class="bg-[#fffdf9] border border-[#cfb99d] text-[#23140b] font-bold text-xs py-2.5 rounded-xl flex items-center justify-center gap-1">
-      <span>✦</span> Casper
+    <button onclick="redirectToPage('perfumes')" class="bg-[#fffdf9] border border-[#cfb99d] text-[#23140b] font-bold text-xs py-2.5 rounded-xl flex items-center justify-center gap-1">
+      <span>✨</span> Perfumes
     </button>
     <button onclick="redirectToPage('cart')" class="luxe-btn font-extrabold text-xs py-2.5 rounded-xl flex items-center justify-center gap-1">
       <span>🛍️</span> Bag (<span class="cart-count-badge">0</span>)
@@ -520,7 +637,6 @@
   </div>
 
   <script>
-    // ==================== ANIMATED WARM GLASS WALLPAPER ====================
     (function startLiveWallpaper() {
       const canvas = document.getElementById('live-wallpaper-canvas');
       if (!canvas) return;
@@ -639,8 +755,263 @@
 
     const THOE_WHATSAPP_NUMBER = '27640177796';
     const THOE_DISPLAY_PHONE = '+27 64 017 7796';
-    const CART_STORAGE_KEY = 'mankonjeni_atelier_cart_zar_v9';
-    const ORDERS_STORAGE_KEY = 'mankonjeni_atelier_cod_orders_v3';
+    const CART_STORAGE_KEY = 'mankonjeni_atelier_cart_zar_v10';
+    const ORDERS_STORAGE_KEY = 'mankonjeni_atelier_cod_orders_v4';
+    const WISHLIST_STORAGE_KEY = 'mankonjeni_atelier_wishlist_v1';
+
+    const HERO_SLIDES = [
+      {
+        badge: '★ Mankonjeni Signature Fragrance Edit',
+        title: 'Signature <span class="brown-gradient-text italic">Fragrances</span>, Smart Wear & Runway Style.',
+        desc: 'Explore men’s and women’s glass Eau de Parfum flacons and high-concentration perfume oils with Cash on Delivery across Johannesburg, Soweto & Bez Valley.',
+        ctaText: 'Shop Perfumes & Oils →',
+        ctaPage: 'perfumes'
+      },
+      {
+        badge: '⚡ Flash Deal • 48% OFF',
+        title: 'QAGSFLC <span class="brown-gradient-text italic">Smart Watch</span> & Slim-Fit Rhinestone Tops.',
+        desc: 'Track calls, steps, calories, distance, sports modes, music & camera from R144, or pair with our Summer White Rhinestone Camisole from R87.',
+        ctaText: 'Shop Smart Watches →',
+        ctaPage: 'smart-watches'
+      },
+      {
+        badge: '✦ Home & Bridal Luxury',
+        title: 'Complete <span class="brown-gradient-text italic">Tupperware</span>, Makeup Kits & At-Home Bridal Glam.',
+        desc: 'From measuring spoons to large family serving dishes, full glam makeup kits, hair & herbal care, and bridal makeup at your home.',
+        ctaText: 'Explore Bridal & Events →',
+        ctaPage: 'bridal-events'
+      }
+    ];
+
+    let currentHeroIdx = 0;
+    function setHeroSlide(idx) {
+      currentHeroIdx = idx % HERO_SLIDES.length;
+      const s = HERO_SLIDES[currentHeroIdx];
+      document.getElementById('hero-slide-badge').textContent = s.badge;
+      document.getElementById('hero-slide-title').innerHTML = s.title;
+      document.getElementById('hero-slide-desc').textContent = s.desc;
+      const btn = document.getElementById('hero-slide-cta');
+      btn.textContent = s.ctaText;
+      btn.onclick = () => redirectToPage(s.ctaPage);
+      document.querySelectorAll('.hero-dot').forEach((dot, i) => {
+        dot.className = `hero-dot h-2.5 rounded-full transition-all ${i === currentHeroIdx ? 'w-8 bg-[#845224]' : 'w-2.5 bg-[#cfb99d]'}`;
+      });
+    }
+    setInterval(() => setHeroSlide(currentHeroIdx + 1), 6500);
+
+    (function startFlashTimer() {
+      let secondsLeft = 5 * 3600 + 42 * 60 + 18;
+      setInterval(() => {
+        secondsLeft = secondsLeft > 0 ? secondsLeft - 1 : 5 * 3600;
+        const h = String(Math.floor(secondsLeft / 3600)).padStart(2, '0');
+        const m = String(Math.floor((secondsLeft % 3600) / 60)).padStart(2, '0');
+        const s = String(secondsLeft % 60).padStart(2, '0');
+        const el = document.getElementById('flash-countdown');
+        if (el) el.textContent = `${h}:${m}:${s}`;
+      }, 1000);
+    })();
+
+    // High-volume review stats & customer feedback per page
+    const PAGE_REVIEWS = {
+      'home': {
+        totalText: '14,820,400+ Customer Reviews',
+        avgRating: '4.9 ★',
+        breakdown: [
+          { label: '5 ★', pct: 91 },
+          { label: '4 ★', pct: 6 },
+          { label: '3 ★', pct: 2 },
+          { label: '2–1 ★', pct: 1 }
+        ],
+        items: [
+          { name: 'Thabo M. • Soweto (Orlando)', tag: 'Verified COD Order', quote: 'Ordered the QAGSFLC smart watch and oud oil. Paid cash at my gate and the WhatsApp order went straight to Thoe without any stress.' },
+          { name: 'Nomsa D. • Sandton', tag: 'Verified Shopper', quote: 'Casper AI answered me in isiZulu right away and helped me pick a glass perfume and rhinestone camisole.' },
+          { name: 'Pieter V. • Bez Valley', tag: 'Repeat Customer', quote: 'Fast delivery in Bez Valley, warm cream design that is easy on the eyes, and exact prices in Rands.' }
+        ]
+      },
+      'perfumes': {
+        totalText: '3,940,120+ Fragrance Reviews',
+        avgRating: '4.9 ★',
+        breakdown: [
+          { label: '5 ★', pct: 92 },
+          { label: '4 ★', pct: 5 },
+          { label: '3 ★', pct: 2 },
+          { label: '2–1 ★', pct: 1 }
+        ],
+        items: [
+          { name: 'Ayanda K. • Rosebank', tag: 'Glass EDP • 50 ml', quote: 'Velvet Amber & Vanilla lasts all day on clothes and the glass bottle feels super premium.' },
+          { name: 'Sibusiso N. • Johannesburg CBD', tag: 'High-Conc. Oil', quote: 'The Black Oud & Ambergris oil is rich and long-lasting. A few drops carry through the whole evening.' },
+          { name: 'Zanele M. • Yeoville', tag: 'Rose Oud', quote: 'Rose Oud & Praline gets compliments every time I wear it out.' }
+        ]
+      },
+      'smart-watches': {
+        totalText: '1,840,210+ Smart Watch Reviews',
+        avgRating: '4.9 ★',
+        breakdown: [
+          { label: '5 ★', pct: 90 },
+          { label: '4 ★', pct: 7 },
+          { label: '3 ★', pct: 2 },
+          { label: '2–1 ★', pct: 1 }
+        ],
+        items: [
+          { name: 'Kagiso P. • Dobsonville', tag: 'QAGSFLC • R144', quote: 'At R144, call & message alerts, step count, sports modes, and USB charging work smoothly.' },
+          { name: 'Lebohang T. • Melrose', tag: 'Gift Set', quote: 'Bought the holiday gift bundle with an extra strap—super clean look and easy pairing.' },
+          { name: 'Bongani H. • Kensington', tag: 'Fitness Edition', quote: 'Tracks steps, calories, and music control cleanly for daily walks and gym sessions.' }
+        ]
+      },
+      'fashion-apparel': {
+        totalText: '2,410,900+ Fashion Reviews',
+        avgRating: '4.9 ★',
+        breakdown: [
+          { label: '5 ★', pct: 91 },
+          { label: '4 ★', pct: 6 },
+          { label: '3 ★', pct: 2 },
+          { label: '2–1 ★', pct: 1 }
+        ],
+        items: [
+          { name: 'Lerato S. • Braamfontein', tag: 'Summer White • R87', quote: 'The square-neck rhinestone camisole hugs nicely and pairs effortlessly with linen trousers.' },
+          { name: 'Chantel B. • Bedfordview', tag: 'Caramel Edition', quote: 'Warm caramel and cream tones match the whole atelier aesthetic.' },
+          { name: 'Mbali Z. • Meadowlands', tag: '2-Pack Tank', quote: 'Great everyday cut with subtle rhinestone sparkle that does not look cheap.' }
+        ]
+      },
+      'makeup-kit': {
+        totalText: '2,185,600+ Beauty Reviews',
+        avgRating: '4.9 ★',
+        breakdown: [
+          { label: '5 ★', pct: 90 },
+          { label: '4 ★', pct: 7 },
+          { label: '3 ★', pct: 2 },
+          { label: '2–1 ★', pct: 1 }
+        ],
+        items: [
+          { name: 'Precious G. • Maponya / Soweto', tag: 'Foundation & Powder', quote: 'Velvet matte foundation and loose powder blend smoothly without looking chalky.' },
+          { name: 'Tshepo R. • Parktown', tag: '18-Shade Palette', quote: 'Warm nudes, shimmers, and glitters give both soft glam and night-out options.' },
+          { name: 'Refilwe M. • Roodepoort', tag: '15-Pc Brush Set', quote: 'Soft bristles and setting spray held my makeup through a full day.' }
+        ]
+      },
+      'tupperware': {
+        totalText: '1,620,300+ Kitchen Reviews',
+        avgRating: '4.9 ★',
+        breakdown: [
+          { label: '5 ★', pct: 93 },
+          { label: '4 ★', pct: 5 },
+          { label: '3 ★', pct: 1 },
+          { label: '2–1 ★', pct: 1 }
+        ],
+        items: [
+          { name: 'Mpho K. • Orlando East', tag: 'Large Serving Dish', quote: 'The large family serving dish and airtight canisters keep food neat and fresh for family Sundays.' },
+          { name: 'Dudu N. • Malvern', tag: 'Measuring Spoons & Cups', quote: 'Sturdy measuring spoons and sealed tumblers make daily kitchen prep quick.' },
+          { name: 'Hendrik J. • Bruma', tag: 'Pantry Set', quote: 'Tall canisters stack cleanly and keep sugar, rice, and coffee sealed.' }
+        ]
+      },
+      'hair-styling': {
+        totalText: '1,290,750+ Hair Care Reviews',
+        avgRating: '4.9 ★',
+        breakdown: [
+          { label: '5 ★', pct: 91 },
+          { label: '4 ★', pct: 6 },
+          { label: '3 ★', pct: 2 },
+          { label: '2–1 ★', pct: 1 }
+        ],
+        items: [
+          { name: 'Khanyi W. • Hillbrow', tag: '24h Edge Control', quote: 'Firm hold on edges with zero white flakes, plus the satin bonnet keeps styles fresh.' },
+          { name: 'Nthabiseng L. • Pimville', tag: 'Wig Sheen & Mousse', quote: 'Lace tint mousse and silk sheen spray give natural-looking installs.' },
+          { name: 'Asanda C. • Berea', tag: 'Growth Hair Oil', quote: 'Argan & castor oil leaves scalp nourished and strands soft.' }
+        ]
+      },
+      'herbal-medication': {
+        totalText: '612,120+ Herbal Care Reviews',
+        avgRating: '4.9 ★',
+        breakdown: [
+          { label: '5 ★', pct: 92 },
+          { label: '4 ★', pct: 5 },
+          { label: '3 ★', pct: 2 },
+          { label: '2–1 ★', pct: 1 }
+        ],
+        items: [
+          { name: 'Sipho M. • Protea Glen', tag: 'Immune Tonic • 500 ml', quote: 'Smooth routine bottle size and fast Cash on Delivery right to our door.' },
+          { name: 'Gogo MaNdlovu • Soweto', tag: 'Digestive & Tea', quote: 'Warming evening herbal tea and stomach blend are easy to keep in stock.' },
+          { name: 'Lucky D. • Observatory', tag: 'Joint & Muscle Rub', quote: 'Helpful after long shifts on my feet.' }
+        ]
+      },
+      'bridal-events': {
+        totalText: '920,450+ Event & Bridal Reviews',
+        avgRating: '5.0 ★',
+        breakdown: [
+          { label: '5 ★', pct: 95 },
+          { label: '4 ★', pct: 4 },
+          { label: '3 ★', pct: 1 },
+          { label: '2–1 ★', pct: 0 }
+        ],
+        items: [
+          { name: 'Busisiwe T. • Sandton', tag: 'White Wedding at Home', quote: 'Getting bridal makeup done calmly at home saved so much stress and photographed beautifully.' },
+          { name: 'Amogelang M. • Soweto', tag: 'Traditional Ceremony', quote: 'Radiant, long-lasting glam tailored for our traditional celebration.' },
+          { name: 'Keabetswe N. • Johannesburg', tag: 'Matric Dance Glam', quote: 'On-time at-home glam for matric dance—felt confident all night.' }
+        ]
+      },
+      'cart': {
+        totalText: '14,820,400+ Completed COD Orders',
+        avgRating: '4.9 ★',
+        breakdown: [
+          { label: '5 ★', pct: 92 },
+          { label: '4 ★', pct: 5 },
+          { label: '3 ★', pct: 2 },
+          { label: '2–1 ★', pct: 1 }
+        ],
+        items: [
+          { name: 'Thabo M. • Soweto', tag: 'COD Verified', quote: 'Your order form formats every item, size, and address cleanly for Thoe on WhatsApp.' },
+          { name: 'Nomsa D. • Johannesburg', tag: 'COD Verified', quote: 'Clear Rand totals and Cash on Delivery make ordering effortless.' },
+          { name: 'Pieter V. • Bez Valley', tag: 'COD Verified', quote: 'Quick confirmation and friendly service from start to finish.' }
+        ]
+      }
+    };
+
+    function buildReviewsHtml(pageKey) {
+      const rev = PAGE_REVIEWS[pageKey] || PAGE_REVIEWS['home'];
+      return `
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-[#d7c3a8] pb-4">
+          <div>
+            <span class="text-[11px] uppercase tracking-[0.2em] text-[#7c4c20] font-extrabold">Verified Customer Proof</span>
+            <h3 class="font-luxury text-3xl sm:text-4xl font-bold text-[#23140b]">Customer Ratings & Reviews</h3>
+          </div>
+          <div class="cream-card rounded-2xl px-4 py-2.5 flex items-center gap-3">
+            <span class="font-luxury text-4xl font-bold brown-gradient-text leading-none">${rev.avgRating}</span>
+            <div class="leading-tight">
+              <span class="text-xs font-extrabold text-[#23140b] block">${rev.totalText}</span>
+              <span class="text-[10px] text-[#69503f] font-semibold">Across JHB, Soweto, Bez Valley & SA</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-12 gap-5 items-center">
+          <div class="md:col-span-4 cream-card rounded-2xl p-4 space-y-2">
+            ${rev.breakdown.map(b => `
+              <div class="flex items-center gap-2 text-xs font-bold">
+                <span class="w-11 text-[#23140b]">${b.label}</span>
+                <div class="flex-1 h-2.5 bg-[#efe6d8] rounded-full overflow-hidden border border-[#d7c3a8]">
+                  <div class="h-full bg-[#845224]" style="width:${b.pct}%"></div>
+                </div>
+                <span class="w-9 text-right text-[#69503f]">${b.pct}%</span>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="md:col-span-8 grid sm:grid-cols-3 gap-3.5">
+            ${rev.items.map(it => `
+              <div class="cream-card rounded-2xl p-4 flex flex-col justify-between space-y-2.5">
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="text-xs font-extrabold text-[#845224]">★★★★★</span>
+                    <span class="text-[10px] font-extrabold uppercase bg-[#efe6d8] text-[#6d411c] px-2 py-0.5 rounded-full">${it.tag}</span>
+                  </div>
+                  <p class="text-xs text-[#3b2617] leading-relaxed">“${it.quote}”</p>
+                </div>
+                <span class="text-[11px] font-extrabold text-[#23140b] border-t border-[#e4d6c3] pt-2">${it.name}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
 
     const DEPARTMENT_PAGES = {
       'perfumes': {
@@ -659,20 +1030,20 @@
         options: ['Women • Glass EDP', 'Men • Glass EDP', 'Women • High-Conc. Oil', 'Men • High-Conc. Oil'],
         pricePerStep: 28,
         products: [
-          { name: 'Velvet Amber & Vanilla Glass Eau de Parfum (Women)', badge: 'Bestseller', rating: '4.9 ★', sold: '240+ sold', explanation: 'Bergamot, Madagascar vanilla, warm amber, and sandalwood in a heavy glass spray.', basePrice: 480 },
-          { name: 'Rose Oud & Praline Glass Perfume (Women)', badge: 'Evening', rating: '4.9 ★', sold: '180+ sold', explanation: 'Damask rose, pink pepper, caramelized praline, and oud.', basePrice: 540 },
-          { name: 'White Jasmine & Neroli Glass Perfume (Women)', badge: 'Daytime', rating: '4.8 ★', sold: '150+ sold', explanation: 'Neroli blossom, white jasmine, soft musk, and cedar.', basePrice: 450 },
-          { name: 'Honeyed Peach & Tonka Bean Glass Perfume (Women)', badge: 'Warm Floral', rating: '4.8 ★', sold: '130+ sold', explanation: 'White peach, tonka bean, and cashmere wood.', basePrice: 470 },
-          { name: 'High-Concentration Golden Musk & Amber Oil (Women)', badge: 'Pure Oil', rating: '5.0 ★', sold: '210+ sold', explanation: 'Concentrated non-alcoholic perfume oil with rich skin longevity.', basePrice: 290 },
-          { name: 'High-Concentration Vanilla & Rose Attar Oil (Women)', badge: 'Pure Oil', rating: '4.9 ★', sold: '165+ sold', explanation: 'Sweet vanilla bean layered with soft rose petals in a rich oil base.', basePrice: 310 },
-          { name: 'Royal Oud, Leather & Spiced Cedar Glass Parfum (Men)', badge: 'Signature', rating: '4.9 ★', sold: '220+ sold', explanation: 'Cardamom, smoky oud, supple leather, and vetiver.', basePrice: 560 },
-          { name: 'Bergamot, Black Pepper & Vetiver Glass Cologne (Men)', badge: 'Fresh Woody', rating: '4.8 ★', sold: '175+ sold', explanation: 'Calabrian bergamot, crushed black pepper, and earthy vetiver.', basePrice: 490 },
-          { name: 'Dark Tobacco, Tonka & Sandalwood Glass Parfum (Men)', badge: 'Evening', rating: '4.9 ★', sold: '160+ sold', explanation: 'Cured tobacco leaf, roasted tonka, and creamy sandalwood.', basePrice: 530 },
-          { name: 'Aqua Citrus, Sage & Driftwood Glass Spray (Men)', badge: 'Crisp', rating: '4.7 ★', sold: '120+ sold', explanation: 'Grapefruit, clary sage, mineral amber, and driftwood.', basePrice: 460 },
-          { name: 'High-Concentration Black Oud & Ambergris Oil (Men)', badge: 'Pure Oil', rating: '5.0 ★', sold: '195+ sold', explanation: 'Concentrated woody-amber oil extract with deep projection.', basePrice: 320 },
-          { name: 'High-Concentration Sandalwood, Vetiver & Spices Oil (Men)', badge: 'Pure Oil', explanation: 'Warm spice and dry wood oil blend for extended wear.', rating: '4.8 ★', sold: '140+ sold', basePrice: 300 },
-          { name: 'Unisex Saffron, Amberwood & Cedar Glass Extrait', badge: 'Unisex', rating: '4.9 ★', sold: '115+ sold', explanation: 'Saffron threads, amberwood, and Atlas cedar.', basePrice: 590 },
-          { name: 'Couples Glass & Oil Fragrance Duo (His & Hers)', badge: 'Gift Set', rating: '5.0 ★', sold: '95+ sold', explanation: 'Paired men’s and women’s fragrances for gifting and celebrations.', basePrice: 890 }
+          { name: 'Velvet Amber & Vanilla Glass Eau de Parfum (Women)', badge: 'Bestseller', rating: '4.9 ★', sold: '240+ sold', explanation: 'Bergamot, Madagascar vanilla, warm amber, and sandalwood in a heavy glass spray.', basePrice: 480, mrp: 680 },
+          { name: 'Rose Oud & Praline Glass Perfume (Women)', badge: 'Evening', rating: '4.9 ★', sold: '180+ sold', explanation: 'Damask rose, pink pepper, caramelized praline, and oud.', basePrice: 540, mrp: 750 },
+          { name: 'White Jasmine & Neroli Glass Perfume (Women)', badge: 'Daytime', rating: '4.8 ★', sold: '150+ sold', explanation: 'Neroli blossom, white jasmine, soft musk, and cedar.', basePrice: 450, mrp: 620 },
+          { name: 'Honeyed Peach & Tonka Bean Glass Perfume (Women)', badge: 'Warm Floral', rating: '4.8 ★', sold: '130+ sold', explanation: 'White peach, tonka bean, and cashmere wood.', basePrice: 470, mrp: 640 },
+          { name: 'High-Concentration Golden Musk & Amber Oil (Women)', badge: 'Pure Oil', rating: '5.0 ★', sold: '210+ sold', explanation: 'Concentrated non-alcoholic perfume oil with rich skin longevity.', basePrice: 290, mrp: 420 },
+          { name: 'High-Concentration Vanilla & Rose Attar Oil (Women)', badge: 'Pure Oil', rating: '4.9 ★', sold: '165+ sold', explanation: 'Sweet vanilla bean layered with soft rose petals in a rich oil base.', basePrice: 310, mrp: 450 },
+          { name: 'Royal Oud, Leather & Spiced Cedar Glass Parfum (Men)', badge: 'Signature', rating: '4.9 ★', sold: '220+ sold', explanation: 'Cardamom, smoky oud, supple leather, and vetiver.', basePrice: 560, mrp: 790 },
+          { name: 'Bergamot, Black Pepper & Vetiver Glass Cologne (Men)', badge: 'Fresh Woody', rating: '4.8 ★', sold: '175+ sold', explanation: 'Calabrian bergamot, crushed black pepper, and earthy vetiver.', basePrice: 490, mrp: 670 },
+          { name: 'Dark Tobacco, Tonka & Sandalwood Glass Parfum (Men)', badge: 'Evening', rating: '4.9 ★', sold: '160+ sold', explanation: 'Cured tobacco leaf, roasted tonka, and creamy sandalwood.', basePrice: 530, mrp: 730 },
+          { name: 'Aqua Citrus, Sage & Driftwood Glass Spray (Men)', badge: 'Crisp', rating: '4.7 ★', sold: '120+ sold', explanation: 'Grapefruit, clary sage, mineral amber, and driftwood.', basePrice: 460, mrp: 630 },
+          { name: 'High-Concentration Black Oud & Ambergris Oil (Men)', badge: 'Pure Oil', rating: '5.0 ★', sold: '195+ sold', explanation: 'Concentrated woody-amber oil extract with deep projection.', basePrice: 320, mrp: 460 },
+          { name: 'High-Concentration Sandalwood, Vetiver & Spices Oil (Men)', badge: 'Pure Oil', rating: '4.8 ★', sold: '140+ sold', explanation: 'Warm spice and dry wood oil blend for extended wear.', basePrice: 300, mrp: 430 },
+          { name: 'Unisex Saffron, Amberwood & Cedar Glass Extrait', badge: 'Unisex', rating: '4.9 ★', sold: '115+ sold', explanation: 'Saffron threads, amberwood, and Atlas cedar.', basePrice: 590, mrp: 820 },
+          { name: 'Couples Glass & Oil Fragrance Duo (His & Hers)', badge: 'Gift Set', rating: '5.0 ★', sold: '95+ sold', explanation: 'Paired men’s and women’s fragrances for gifting and celebrations.', basePrice: 890, mrp: 1250 }
         ]
       },
       'smart-watches': {
@@ -691,13 +1062,13 @@
         options: ['Classic Matte Black', 'Warm Beige & Sand', 'Caramel Light Brown', 'Holiday Gift Bundle'],
         pricePerStep: 8,
         products: [
-          { name: 'QAGSFLC Unisex Smart Sports Watch', badge: 'Featured', rating: '4.9 ★', sold: '100+ sold', explanation: 'Wireless call & message notifications, pedometer, calorie & distance tracking, multiple sports modes, music control, remote camera, alarm reminder, 180mAh battery, USB charging.', basePrice: 144 },
-          { name: 'QAGSFLC Holiday Gift Edition Smart Sports Watch Set', badge: 'Gift Pack', rating: '4.9 ★', sold: '85+ sold', explanation: 'QAGSFLC unisex smart sports watch with an extra interchangeable strap.', basePrice: 189 },
-          { name: 'QAGSFLC Fitness & Step-Counter Edition Watch', badge: 'Fitness', rating: '4.8 ★', sold: '90+ sold', explanation: 'Pedometer step tracking, distance & calorie logs, alarm reminders, and USB charging.', basePrice: 154 },
-          { name: 'QAGSFLC Multi-Sport Training & Music Control Watch', badge: 'Training', rating: '4.8 ★', sold: '75+ sold', explanation: 'Multiple sports modes, music playback control, remote camera shutter, and wireless alerts.', basePrice: 164 },
-          { name: 'Replacement USB Charging Cable & Magnetic Dock', badge: 'Accessory', rating: '4.7 ★', sold: '60+ sold', explanation: 'USB charging lead for smart sports watch power-ups.', basePrice: 75 },
-          { name: 'Interchangeable Silicone & Woven Sports Straps (2-Pack)', badge: 'Straps', rating: '4.8 ★', sold: '110+ sold', explanation: 'Quick-swap straps in neutral and warm tones.', basePrice: 95 },
-          { name: 'Couples Unisex Smart Sports Watch Duo (His & Hers)', badge: 'Duo', rating: '4.9 ★', sold: '55+ sold', explanation: 'Two unisex smart sports watches with wireless alerts, pedometers, and USB charging.', basePrice: 275 }
+          { name: 'QAGSFLC Unisex Smart Sports Watch', badge: 'Featured', rating: '4.9 ★', sold: '100+ sold', explanation: 'Wireless call & message notifications, pedometer, calorie & distance tracking, multiple sports modes, music control, remote camera, alarm reminder, 180mAh battery, USB charging.', basePrice: 144, mrp: 280 },
+          { name: 'QAGSFLC Holiday Gift Edition Smart Sports Watch Set', badge: 'Gift Pack', rating: '4.9 ★', sold: '85+ sold', explanation: 'QAGSFLC unisex smart sports watch with an extra interchangeable strap.', basePrice: 189, mrp: 320 },
+          { name: 'QAGSFLC Fitness & Step-Counter Edition Watch', badge: 'Fitness', rating: '4.8 ★', sold: '90+ sold', explanation: 'Pedometer step tracking, distance & calorie logs, alarm reminders, and USB charging.', basePrice: 154, mrp: 270 },
+          { name: 'QAGSFLC Multi-Sport Training & Music Control Watch', badge: 'Training', rating: '4.8 ★', sold: '75+ sold', explanation: 'Multiple sports modes, music playback control, remote camera shutter, and wireless alerts.', basePrice: 164, mrp: 290 },
+          { name: 'Replacement USB Charging Cable & Magnetic Dock', badge: 'Accessory', rating: '4.7 ★', sold: '60+ sold', explanation: 'USB charging lead for smart sports watch power-ups.', basePrice: 75, mrp: 120 },
+          { name: 'Interchangeable Silicone & Woven Sports Straps (2-Pack)', badge: 'Straps', rating: '4.8 ★', sold: '110+ sold', explanation: 'Quick-swap straps in neutral and warm tones.', basePrice: 95, mrp: 150 },
+          { name: 'Couples Unisex Smart Sports Watch Duo (His & Hers)', badge: 'Duo', rating: '4.9 ★', sold: '55+ sold', explanation: 'Two unisex smart sports watches with wireless alerts, pedometers, and USB charging.', basePrice: 275, mrp: 490 }
         ]
       },
       'fashion-apparel': {
@@ -716,13 +1087,13 @@
         options: ['Summer White + Rhinestone', 'Cream Beige + Crystal Trim', 'Warm Caramel + Gold Accent', 'Soft Sand + Pearl Detail'],
         pricePerStep: 12,
         products: [
-          { name: 'Women’s Casual Sleeveless Square Neck Rhinestone Camisole Top (Summer White)', badge: 'Featured', rating: '4.9 ★', sold: '300+ sold', explanation: 'Slim-fit sleeveless square-neck camisole top in summer white with rhinestone trim.', basePrice: 87 },
-          { name: 'Square Neck Rhinestone Camisole Top (Warm Cream & Sand)', badge: 'Trending', rating: '4.8 ★', sold: '190+ sold', explanation: 'Square neckline and slim-fit cut with subtle rhinestone detail.', basePrice: 94 },
-          { name: 'Square Neck Rhinestone Camisole Top (Light Caramel Brown)', badge: 'Warm Tone', rating: '4.9 ★', sold: '145+ sold', explanation: 'Caramel shade with square neck, sleeveless cut, and rhinestone sparkle.', basePrice: 96 },
-          { name: 'Summer Aesthetic Ribbed Square-Neck Tank (2-Pack)', badge: 'Value Pack', rating: '4.8 ★', sold: '125+ sold', explanation: 'Two sleeveless square-neck tops in summer white and warm beige.', basePrice: 155 },
-          { name: 'Evening & Party Rhinestone Strap Camisole', badge: 'Evening', rating: '4.9 ★', sold: '110+ sold', explanation: 'Slim-fit sleeveless camisole with rhinestone strap shine.', basePrice: 118 },
-          { name: 'High-Waist Relaxed Linen-Blend Trousers (Warm Beige)', badge: 'Bottoms', rating: '4.8 ★', sold: '95+ sold', explanation: 'Flowing warm-beige trousers tailored to pair with camisoles.', basePrice: 245 },
-          { name: '3-Piece Summer Aesthetic Outfit Bundle', badge: 'Complete Look', rating: '5.0 ★', sold: '80+ sold', explanation: 'Square neck rhinestone camisole, matching trousers, and layered accessory.', basePrice: 295 }
+          { name: 'Women’s Casual Sleeveless Square Neck Rhinestone Camisole Top (Summer White)', badge: 'Featured', rating: '4.9 ★', sold: '300+ sold', explanation: 'Slim-fit sleeveless square-neck camisole top in summer white with rhinestone trim.', basePrice: 87, mrp: 159 },
+          { name: 'Square Neck Rhinestone Camisole Top (Warm Cream & Sand)', badge: 'Trending', rating: '4.8 ★', sold: '190+ sold', explanation: 'Square neckline and slim-fit cut with subtle rhinestone detail.', basePrice: 94, mrp: 169 },
+          { name: 'Square Neck Rhinestone Camisole Top (Light Caramel Brown)', badge: 'Warm Tone', rating: '4.9 ★', sold: '145+ sold', explanation: 'Caramel shade with square neck, sleeveless cut, and rhinestone sparkle.', basePrice: 96, mrp: 175 },
+          { name: 'Summer Aesthetic Ribbed Square-Neck Tank (2-Pack)', badge: 'Value Pack', rating: '4.8 ★', sold: '125+ sold', explanation: 'Two sleeveless square-neck tops in summer white and warm beige.', basePrice: 155, mrp: 260 },
+          { name: 'Evening & Party Rhinestone Strap Camisole', badge: 'Evening', rating: '4.9 ★', sold: '110+ sold', explanation: 'Slim-fit sleeveless camisole with rhinestone strap shine.', basePrice: 118, mrp: 199 },
+          { name: 'High-Waist Relaxed Linen-Blend Trousers (Warm Beige)', badge: 'Bottoms', rating: '4.8 ★', sold: '95+ sold', explanation: 'Flowing warm-beige trousers tailored to pair with camisoles.', basePrice: 245, mrp: 380 },
+          { name: '3-Piece Summer Aesthetic Outfit Bundle', badge: 'Complete Look', rating: '5.0 ★', sold: '80+ sold', explanation: 'Square neck rhinestone camisole, matching trousers, and layered accessory.', basePrice: 295, mrp: 450 }
         ]
       },
       'makeup-kit': {
@@ -741,27 +1112,27 @@
         options: ['Warm Honey / Golden', 'Rich Caramel / Mocha', 'Soft Neutral / Champagne', 'Rose Berry / Velvet'],
         pricePerStep: 15,
         products: [
-          { name: 'Hydrating & Pore-Blurring Face Primer', badge: 'Prep', rating: '4.8 ★', sold: '140+ sold', explanation: 'Smooths skin texture and extends foundation wear.', basePrice: 165 },
-          { name: 'Full-Coverage Velvet Matte Liquid Foundation', badge: 'Foundation', rating: '4.9 ★', sold: '210+ sold', explanation: 'Buildable satin-matte coverage for events and photos.', basePrice: 260 },
-          { name: 'Skin Tint & Radiant Dewy Foundation', badge: 'Foundation', rating: '4.8 ★', sold: '155+ sold', explanation: 'Lightweight radiant coverage for daytime wear.', basePrice: 230 },
-          { name: 'Crease-Proof Brightening & Sculpting Concealer', badge: 'Concealer', rating: '4.9 ★', sold: '185+ sold', explanation: 'High-pigment concealer for under-eyes and brow carving.', basePrice: 145 },
-          { name: 'Translucent & Banana Loose Setting Powder', badge: 'Powder', rating: '4.8 ★', sold: '170+ sold', explanation: 'Sets under-eyes and T-zone with a smooth finish.', basePrice: 175 },
-          { name: 'Pressed Setting & Touch-Up Compact Powder', badge: 'Powder', rating: '4.7 ★', sold: '120+ sold', explanation: 'Portable compact for quick shine control.', basePrice: 155 },
-          { name: 'Cream & Powder Blush Palette', badge: 'Cheeks', rating: '4.9 ★', sold: '135+ sold', explanation: 'Warm rose, peach, and berry cheek shades.', basePrice: 185 },
-          { name: 'Cream & Powder Bronzer + Contour Duo', badge: 'Sculpt', rating: '4.8 ★', sold: '115+ sold', explanation: 'Defines cheekbones, jawline, and forehead.', basePrice: 195 },
-          { name: 'Liquid & Powder Champagne Highlighter', badge: 'Glow', rating: '4.9 ★', sold: '150+ sold', explanation: 'Luminous highlight for high points of the face.', basePrice: 160 },
-          { name: '18-Shade Neutral, Warm & Glam Eyeshadow Palette', badge: 'Eyes', rating: '4.9 ★', sold: '190+ sold', explanation: 'Matte transition tones, shimmers, and glitters.', basePrice: 285 },
-          { name: 'Precision Liquid & Gel Eyeliner Pen', badge: 'Eyes', rating: '4.8 ★', sold: '165+ sold', explanation: 'Fine-tip liner for sharp wings and definition.', basePrice: 115 },
-          { name: 'Kohl Eye Pencil (Black, Brown & Nude)', badge: 'Eyes', rating: '4.7 ★', sold: '130+ sold', explanation: 'Smooth waterline pencil for definition or brightening.', basePrice: 85 },
-          { name: 'Lengthening & Volumizing Mascara', badge: 'Lashes', rating: '4.8 ★', sold: '175+ sold', explanation: 'Lifts and coats lashes with rich black pigment.', basePrice: 135 },
-          { name: '3D Faux Mink & Wispy Strip Lashes (5-Pair Pack)', badge: 'Lashes', rating: '4.9 ★', sold: '220+ sold', explanation: 'Reusable wispy and flared strip lashes with flexible bands.', basePrice: 140 },
-          { name: 'Ultra-Fine Brow Pencil, Pomade & Clear Brow Gel', badge: 'Brows', rating: '4.8 ★', sold: '145+ sold', explanation: 'Shapes, fills, and sets brows cleanly.', basePrice: 130 },
-          { name: 'Velvet Matte & Satin Bullet Lipsticks', badge: 'Lips', rating: '4.8 ★', sold: '160+ sold', explanation: 'Rich nudes, browns, berries, and reds.', basePrice: 120 },
-          { name: 'High-Shine Lip Gloss & Plumping Oil', badge: 'Lips', rating: '4.9 ★', sold: '195+ sold', explanation: 'Glossy finish for solo wear or layering.', basePrice: 95 },
-          { name: 'Precision Lip Liner Pencils', badge: 'Lips', rating: '4.7 ★', sold: '110+ sold', explanation: 'Defines lip contours and prevents feathering.', basePrice: 75 },
-          { name: 'Long-Lasting Makeup Setting & Fixing Spray', badge: 'Finish', rating: '4.9 ★', sold: '180+ sold', explanation: 'Locks makeup in place for long hours.', basePrice: 170 },
-          { name: '15-Piece Face & Eye Makeup Brush Set', badge: 'Tools', rating: '4.9 ★', sold: '150+ sold', explanation: 'Complete face and eye brush collection.', basePrice: 320 },
-          { name: 'Microfiber Beauty Blending Sponges (3-Pack)', badge: 'Tools', rating: '4.8 ★', sold: '140+ sold', explanation: 'Soft blending sponges for seamless application.', basePrice: 95 }
+          { name: 'Hydrating & Pore-Blurring Face Primer', badge: 'Prep', rating: '4.8 ★', sold: '140+ sold', explanation: 'Smooths skin texture and extends foundation wear.', basePrice: 165, mrp: 230 },
+          { name: 'Full-Coverage Velvet Matte Liquid Foundation', badge: 'Foundation', rating: '4.9 ★', sold: '210+ sold', explanation: 'Buildable satin-matte coverage for events and photos.', basePrice: 260, mrp: 360 },
+          { name: 'Skin Tint & Radiant Dewy Foundation', badge: 'Foundation', rating: '4.8 ★', sold: '155+ sold', explanation: 'Lightweight radiant coverage for daytime wear.', basePrice: 230, mrp: 310 },
+          { name: 'Crease-Proof Brightening & Sculpting Concealer', badge: 'Concealer', rating: '4.9 ★', sold: '185+ sold', explanation: 'High-pigment concealer for under-eyes and brow carving.', basePrice: 145, mrp: 210 },
+          { name: 'Translucent & Banana Loose Setting Powder', badge: 'Powder', rating: '4.8 ★', sold: '170+ sold', explanation: 'Sets under-eyes and T-zone with a smooth finish.', basePrice: 175, mrp: 245 },
+          { name: 'Pressed Setting & Touch-Up Compact Powder', badge: 'Powder', rating: '4.7 ★', sold: '120+ sold', explanation: 'Portable compact for quick shine control.', basePrice: 155, mrp: 220 },
+          { name: 'Cream & Powder Blush Palette', badge: 'Cheeks', rating: '4.9 ★', sold: '135+ sold', explanation: 'Warm rose, peach, and berry cheek shades.', basePrice: 185, mrp: 260 },
+          { name: 'Cream & Powder Bronzer + Contour Duo', badge: 'Sculpt', rating: '4.8 ★', sold: '115+ sold', explanation: 'Defines cheekbones, jawline, and forehead.', basePrice: 195, mrp: 270 },
+          { name: 'Liquid & Powder Champagne Highlighter', badge: 'Glow', rating: '4.9 ★', sold: '150+ sold', explanation: 'Luminous highlight for high points of the face.', basePrice: 160, mrp: 225 },
+          { name: '18-Shade Neutral, Warm & Glam Eyeshadow Palette', badge: 'Eyes', rating: '4.9 ★', sold: '190+ sold', explanation: 'Matte transition tones, shimmers, and glitters.', basePrice: 285, mrp: 395 },
+          { name: 'Precision Liquid & Gel Eyeliner Pen', badge: 'Eyes', rating: '4.8 ★', sold: '165+ sold', explanation: 'Fine-tip liner for sharp wings and definition.', basePrice: 115, mrp: 165 },
+          { name: 'Kohl Eye Pencil (Black, Brown & Nude)', badge: 'Eyes', rating: '4.7 ★', sold: '130+ sold', explanation: 'Smooth waterline pencil for definition or brightening.', basePrice: 85, mrp: 130 },
+          { name: 'Lengthening & Volumizing Mascara', badge: 'Lashes', rating: '4.8 ★', sold: '175+ sold', explanation: 'Lifts and coats lashes with rich black pigment.', basePrice: 135, mrp: 190 },
+          { name: '3D Faux Mink & Wispy Strip Lashes (5-Pair Pack)', badge: 'Lashes', rating: '4.9 ★', sold: '220+ sold', explanation: 'Reusable wispy and flared strip lashes with flexible bands.', basePrice: 140, mrp: 210 },
+          { name: 'Ultra-Fine Brow Pencil, Pomade & Clear Brow Gel', badge: 'Brows', rating: '4.8 ★', sold: '145+ sold', explanation: 'Shapes, fills, and sets brows cleanly.', basePrice: 130, mrp: 185 },
+          { name: 'Velvet Matte & Satin Bullet Lipsticks', badge: 'Lips', rating: '4.8 ★', sold: '160+ sold', explanation: 'Rich nudes, browns, berries, and reds.', basePrice: 120, mrp: 175 },
+          { name: 'High-Shine Lip Gloss & Plumping Oil', badge: 'Lips', rating: '4.9 ★', sold: '195+ sold', explanation: 'Glossy finish for solo wear or layering.', basePrice: 95, mrp: 145 },
+          { name: 'Precision Lip Liner Pencils', badge: 'Lips', rating: '4.7 ★', sold: '110+ sold', explanation: 'Defines lip contours and prevents feathering.', basePrice: 75, mrp: 115 },
+          { name: 'Long-Lasting Makeup Setting & Fixing Spray', badge: 'Finish', rating: '4.9 ★', sold: '180+ sold', explanation: 'Locks makeup in place for long hours.', basePrice: 170, mrp: 240 },
+          { name: '15-Piece Face & Eye Makeup Brush Set', badge: 'Tools', rating: '4.9 ★', sold: '150+ sold', explanation: 'Complete face and eye brush collection.', basePrice: 320, mrp: 450 },
+          { name: 'Microfiber Beauty Blending Sponges (3-Pack)', badge: 'Tools', rating: '4.8 ★', sold: '140+ sold', explanation: 'Soft blending sponges for seamless application.', basePrice: 95, mrp: 145 }
         ]
       },
       'tupperware': {
@@ -780,24 +1151,24 @@
         options: ['Warm Beige & Cream', 'Light Brown & Caramel', 'Crystal Clear & Sand', 'Mixed Kitchen Set'],
         pricePerStep: 18,
         products: [
-          { name: 'Measuring & Tasting Spoon Set (5-Piece)', badge: 'Spoons', rating: '4.8 ★', sold: '130+ sold', explanation: 'Accurate spoon measures for baking, cooking, and spices.', basePrice: 95 },
-          { name: 'Long-Handle Stirring & Serving Spoons', badge: 'Spoons', rating: '4.8 ★', sold: '110+ sold', explanation: 'Sturdy spoons for mixing and serving.', basePrice: 125 },
-          { name: 'Everyday Drinking Cups / Tumblers (4-Pack)', badge: 'Cups', rating: '4.9 ★', sold: '175+ sold', explanation: 'Durable tumblers for water, juice, and family meals.', basePrice: 240 },
-          { name: 'Sealed Sippy & On-the-Go Travel Cups (2-Pack)', badge: 'Cups', rating: '4.8 ★', sold: '125+ sold', explanation: 'Spill-resistant cups with secure lids.', basePrice: 220 },
-          { name: 'Small Snack & Dip Containers (4-Pack)', badge: 'Storage', rating: '4.8 ★', sold: '140+ sold', explanation: 'Compact containers for snacks, sauces, and sides.', basePrice: 180 },
-          { name: 'Divided Lunchbox & School/Work Meal Carrier', badge: 'Lunch', rating: '4.9 ★', sold: '190+ sold', explanation: 'Compartmentalized meal carrier with secure lid.', basePrice: 265 },
-          { name: 'FridgeSmart Vegetable & Fruit Keeper', badge: 'Fridge', rating: '4.9 ★', sold: '160+ sold', explanation: 'Fridge storage container for fresh produce.', basePrice: 340 },
-          { name: 'Butter, Cheese & Deli Spread Keeper', badge: 'Fridge', rating: '4.7 ★', sold: '95+ sold', explanation: 'Covered dish for butter, cheese, and spreads.', basePrice: 155 },
-          { name: 'Egg Holder & Fridge Organizer Tray', badge: 'Fridge', rating: '4.8 ★', sold: '105+ sold', explanation: 'Organized egg storage tray for fridge shelves.', basePrice: 230 },
-          { name: 'Airtight Sugar, Coffee & Tea Canisters (3-Pack)', badge: 'Pantry', rating: '4.9 ★', sold: '185+ sold', explanation: 'Airtight canisters for daily kitchen staples.', basePrice: 390 },
-          { name: 'Tall Pantry Canisters (Rice, Flour, Maize & Pasta)', badge: 'Pantry', rating: '4.9 ★', sold: '150+ sold', explanation: 'Tall upright containers for bulk dry ingredients.', basePrice: 480 },
-          { name: 'Clear Modular Storage Containers (Stackable)', badge: 'Pantry', rating: '4.8 ★', sold: '120+ sold', explanation: 'Stackable clear containers for neat cupboard organization.', basePrice: 360 },
-          { name: 'Allegra / Mixing & Prep Bowls (Small to Medium)', badge: 'Bowls', rating: '4.9 ★', sold: '145+ sold', explanation: 'Versatile bowls for prep, salads, and sides.', basePrice: 310 },
-          { name: 'Large Family Mixing & Salad Dish (Big Bowl)', badge: 'Large Dish', rating: '5.0 ★', sold: '170+ sold', explanation: 'Generous dish for big salads, dough, and family meals.', basePrice: 495 },
-          { name: 'Large Covered Serving & Buffet Dish with Lid', badge: 'Large Dish', rating: '4.9 ★', sold: '135+ sold', explanation: 'Spacious covered serving dish for gatherings and events.', basePrice: 560 },
-          { name: 'Sealable Fridge & Freezer Storage Tubs (Set of 3)', badge: 'Freezer', rating: '4.8 ★', sold: '115+ sold', explanation: 'Durable tubs for batch meals and leftovers.', basePrice: 330 },
-          { name: 'Water & Juice Pitcher / Jug with Pour Spout', badge: 'Pitcher', rating: '4.8 ★', sold: '100+ sold', explanation: 'Pouring jug with lid for cold drinks and table service.', basePrice: 350 },
-          { name: 'Complete Kitchen Starter & Family Dish Bundle', badge: 'Full Set', rating: '5.0 ★', sold: '85+ sold', explanation: 'Spoons, cups, storage containers, and large serving dish.', basePrice: 980 }
+          { name: 'Measuring & Tasting Spoon Set (5-Piece)', badge: 'Spoons', rating: '4.8 ★', sold: '130+ sold', explanation: 'Accurate spoon measures for baking, cooking, and spices.', basePrice: 95, mrp: 140 },
+          { name: 'Long-Handle Stirring & Serving Spoons', badge: 'Spoons', rating: '4.8 ★', sold: '110+ sold', explanation: 'Sturdy spoons for mixing and serving.', basePrice: 125, mrp: 175 },
+          { name: 'Everyday Drinking Cups / Tumblers (4-Pack)', badge: 'Cups', rating: '4.9 ★', sold: '175+ sold', explanation: 'Durable tumblers for water, juice, and family meals.', basePrice: 240, mrp: 320 },
+          { name: 'Sealed Sippy & On-the-Go Travel Cups (2-Pack)', badge: 'Cups', rating: '4.8 ★', sold: '125+ sold', explanation: 'Spill-resistant cups with secure lids.', basePrice: 220, mrp: 295 },
+          { name: 'Small Snack & Dip Containers (4-Pack)', badge: 'Storage', rating: '4.8 ★', sold: '140+ sold', explanation: 'Compact containers for snacks, sauces, and sides.', basePrice: 180, mrp: 245 },
+          { name: 'Divided Lunchbox & School/Work Meal Carrier', badge: 'Lunch', rating: '4.9 ★', sold: '190+ sold', explanation: 'Compartmentalized meal carrier with secure lid.', basePrice: 265, mrp: 350 },
+          { name: 'FridgeSmart Vegetable & Fruit Keeper', badge: 'Fridge', rating: '4.9 ★', sold: '160+ sold', explanation: 'Fridge storage container for fresh produce.', basePrice: 340, mrp: 450 },
+          { name: 'Butter, Cheese & Deli Spread Keeper', badge: 'Fridge', rating: '4.7 ★', sold: '95+ sold', explanation: 'Covered dish for butter, cheese, and spreads.', basePrice: 155, mrp: 215 },
+          { name: 'Egg Holder & Fridge Organizer Tray', badge: 'Fridge', rating: '4.8 ★', sold: '105+ sold', explanation: 'Organized egg storage tray for fridge shelves.', basePrice: 230, mrp: 310 },
+          { name: 'Airtight Sugar, Coffee & Tea Canisters (3-Pack)', badge: 'Pantry', rating: '4.9 ★', sold: '185+ sold', explanation: 'Airtight canisters for daily kitchen staples.', basePrice: 390, mrp: 520 },
+          { name: 'Tall Pantry Canisters (Rice, Flour, Maize & Pasta)', badge: 'Pantry', rating: '4.9 ★', sold: '150+ sold', explanation: 'Tall upright containers for bulk dry ingredients.', basePrice: 480, mrp: 640 },
+          { name: 'Clear Modular Storage Containers (Stackable)', badge: 'Pantry', rating: '4.8 ★', sold: '120+ sold', explanation: 'Stackable clear containers for neat cupboard organization.', basePrice: 360, mrp: 480 },
+          { name: 'Allegra / Mixing & Prep Bowls (Small to Medium)', badge: 'Bowls', rating: '4.9 ★', sold: '145+ sold', explanation: 'Versatile bowls for prep, salads, and sides.', basePrice: 310, mrp: 410 },
+          { name: 'Large Family Mixing & Salad Dish (Big Bowl)', badge: 'Large Dish', rating: '5.0 ★', sold: '170+ sold', explanation: 'Generous dish for big salads, dough, and family meals.', basePrice: 495, mrp: 660 },
+          { name: 'Large Covered Serving & Buffet Dish with Lid', badge: 'Large Dish', rating: '4.9 ★', sold: '135+ sold', explanation: 'Spacious covered serving dish for gatherings and events.', basePrice: 560, mrp: 740 },
+          { name: 'Sealable Fridge & Freezer Storage Tubs (Set of 3)', badge: 'Freezer', rating: '4.8 ★', sold: '115+ sold', explanation: 'Durable tubs for batch meals and leftovers.', basePrice: 330, mrp: 440 },
+          { name: 'Water & Juice Pitcher / Jug with Pour Spout', badge: 'Pitcher', rating: '4.8 ★', sold: '100+ sold', explanation: 'Pouring jug with lid for cold drinks and table service.', basePrice: 350, mrp: 465 },
+          { name: 'Complete Kitchen Starter & Family Dish Bundle', badge: 'Full Set', rating: '5.0 ★', sold: '85+ sold', explanation: 'Spoons, cups, storage containers, and large serving dish.', basePrice: 980, mrp: 1320 }
         ]
       },
       'hair-styling': {
@@ -816,16 +1187,16 @@
         options: ['Silk Gloss Finish', 'Firm Edge Hold', 'Curl & Coil Moisture', 'Wig & Weave Care'],
         pricePerStep: 15,
         products: [
-          { name: 'Argan & Castor Growth Hair Oil', badge: 'Oil', rating: '4.9 ★', sold: '190+ sold', explanation: 'Scalp and strand oil for shine and moisture.', basePrice: 165 },
-          { name: 'Lightweight Wig & Extension Silk Sheen Spray', badge: 'Wig Care', rating: '4.8 ★', sold: '145+ sold', explanation: 'Adds soft slip and shine to wigs and extensions.', basePrice: 150 },
-          { name: '24-Hour Firm Hold Edge Control Gel', badge: 'Edges', rating: '4.9 ★', sold: '230+ sold', explanation: 'Smooths baby hairs cleanly without white residue.', basePrice: 135 },
-          { name: 'Braiding & Loc Scalp Soothing Oil Mist', badge: 'Braids & Locs', rating: '4.8 ★', sold: '120+ sold', explanation: 'Calms dryness and tightness along braids and locs.', basePrice: 145 },
-          { name: 'Curl & Coil Defining Leave-In Conditioner', badge: 'Curls', rating: '4.9 ★', sold: '155+ sold', explanation: 'Hydrates and defines curls while reducing frizz.', basePrice: 185 },
-          { name: 'Heat Protectant Thermal Serum', badge: 'Heat Care', rating: '4.8 ★', sold: '110+ sold', explanation: 'Protects hair during blow-drying and heat styling.', basePrice: 175 },
-          { name: 'Moisturizing Shampoo & Deep Conditioner Duo', badge: 'Wash Day', rating: '4.9 ★', sold: '140+ sold', explanation: 'Cleanses and restores softness and moisture.', basePrice: 270 },
-          { name: 'Lace Tint Mousse & Wig Melting Foam', badge: 'Wig Care', rating: '4.9 ★', sold: '175+ sold', explanation: 'Smooth melt along lace frontals and closures.', basePrice: 160 },
-          { name: 'Paddle Brush, Wide-Tooth Comb & Rat-Tail Comb Set', badge: 'Tools', rating: '4.8 ★', sold: '130+ sold', explanation: 'Detangling, parting, and styling comb & brush set.', basePrice: 155 },
-          { name: 'Satin Bonnet, Edge Scarf & Silk Pillowcase Set', badge: 'Night Care', rating: '5.0 ★', sold: '205+ sold', explanation: 'Protects styles and moisture overnight.', basePrice: 210 }
+          { name: 'Argan & Castor Growth Hair Oil', badge: 'Oil', rating: '4.9 ★', sold: '190+ sold', explanation: 'Scalp and strand oil for shine and moisture.', basePrice: 165, mrp: 230 },
+          { name: 'Lightweight Wig & Extension Silk Sheen Spray', badge: 'Wig Care', rating: '4.8 ★', sold: '145+ sold', explanation: 'Adds soft slip and shine to wigs and extensions.', basePrice: 150, mrp: 210 },
+          { name: '24-Hour Firm Hold Edge Control Gel', badge: 'Edges', rating: '4.9 ★', sold: '230+ sold', explanation: 'Smooths baby hairs cleanly without white residue.', basePrice: 135, mrp: 190 },
+          { name: 'Braiding & Loc Scalp Soothing Oil Mist', badge: 'Braids & Locs', rating: '4.8 ★', sold: '120+ sold', explanation: 'Calms dryness and tightness along braids and locs.', basePrice: 145, mrp: 205 },
+          { name: 'Curl & Coil Defining Leave-In Conditioner', badge: 'Curls', rating: '4.9 ★', sold: '155+ sold', explanation: 'Hydrates and defines curls while reducing frizz.', basePrice: 185, mrp: 255 },
+          { name: 'Heat Protectant Thermal Serum', badge: 'Heat Care', rating: '4.8 ★', sold: '110+ sold', explanation: 'Protects hair during blow-drying and heat styling.', basePrice: 175, mrp: 240 },
+          { name: 'Moisturizing Shampoo & Deep Conditioner Duo', badge: 'Wash Day', rating: '4.9 ★', sold: '140+ sold', explanation: 'Cleanses and restores softness and moisture.', basePrice: 270, mrp: 370 },
+          { name: 'Lace Tint Mousse & Wig Melting Foam', badge: 'Wig Care', rating: '4.9 ★', sold: '175+ sold', explanation: 'Smooth melt along lace frontals and closures.', basePrice: 160, mrp: 225 },
+          { name: 'Paddle Brush, Wide-Tooth Comb & Rat-Tail Comb Set', badge: 'Tools', rating: '4.8 ★', sold: '130+ sold', explanation: 'Detangling, parting, and styling comb & brush set.', basePrice: 155, mrp: 215 },
+          { name: 'Satin Bonnet, Edge Scarf & Silk Pillowcase Set', badge: 'Night Care', rating: '5.0 ★', sold: '205+ sold', explanation: 'Protects styles and moisture overnight.', basePrice: 210, mrp: 295 }
         ]
       },
       'herbal-medication': {
@@ -844,13 +1215,13 @@
         options: ['Liquid Herbal Tonic', 'Herbal Tea Infusion', 'Root & Bark Decoction', 'Wellness Combo'],
         pricePerStep: 12,
         products: [
-          { name: 'Daily Immune & Vitality Herbal Tonic', badge: 'Tonic', rating: '4.9 ★', sold: '160+ sold', explanation: 'Botanical tonic supporting daily energy and wellness.', basePrice: 220 },
-          { name: 'Digestive & Stomach Soothing Herbal Blend', badge: 'Digestive', rating: '4.8 ★', sold: '125+ sold', explanation: 'Gentle blend supporting comfortable digestion.', basePrice: 180 },
-          { name: 'Respiratory & Seasonal Throat/Chest Infusion', badge: 'Seasonal', rating: '4.8 ★', sold: '110+ sold', explanation: 'Warming botanical infusion for seasonal comfort.', basePrice: 195 },
-          { name: 'Joint, Back & Muscle Comfort Herbal Rub & Tonic', badge: 'Comfort', rating: '4.9 ★', sold: '150+ sold', explanation: 'Supports relaxation after physical strain or long days.', basePrice: 245 },
-          { name: 'Calm Sleep & Stress Relief Herbal Tea', badge: 'Evening', rating: '4.8 ★', sold: '115+ sold', explanation: 'Soothing evening tea blend to unwind.', basePrice: 165 },
-          { name: 'Women’s Monthly Balance & Wellness Infusion', badge: 'Wellness', rating: '4.9 ★', sold: '135+ sold', explanation: 'Botanical infusion supporting monthly comfort.', basePrice: 210 },
-          { name: 'Detox & Cleansing Herbal Tea / Tonic', badge: 'Cleansing', rating: '4.8 ★', sold: '105+ sold', explanation: 'Supports routine hydration and wellness.', basePrice: 205 }
+          { name: 'Daily Immune & Vitality Herbal Tonic', badge: 'Tonic', rating: '4.9 ★', sold: '160+ sold', explanation: 'Botanical tonic supporting daily energy and wellness.', basePrice: 220, mrp: 295 },
+          { name: 'Digestive & Stomach Soothing Herbal Blend', badge: 'Digestive', rating: '4.8 ★', sold: '125+ sold', explanation: 'Gentle blend supporting comfortable digestion.', basePrice: 180, mrp: 245 },
+          { name: 'Respiratory & Seasonal Throat/Chest Infusion', badge: 'Seasonal', rating: '4.8 ★', sold: '110+ sold', explanation: 'Warming botanical infusion for seasonal comfort.', basePrice: 195, mrp: 265 },
+          { name: 'Joint, Back & Muscle Comfort Herbal Rub & Tonic', badge: 'Comfort', rating: '4.9 ★', sold: '150+ sold', explanation: 'Supports relaxation after physical strain or long days.', basePrice: 245, mrp: 330 },
+          { name: 'Calm Sleep & Stress Relief Herbal Tea', badge: 'Evening', rating: '4.8 ★', sold: '115+ sold', explanation: 'Soothing evening tea blend to unwind.', basePrice: 165, mrp: 225 },
+          { name: 'Women’s Monthly Balance & Wellness Infusion', badge: 'Wellness', rating: '4.9 ★', sold: '135+ sold', explanation: 'Botanical infusion supporting monthly comfort.', basePrice: 210, mrp: 285 },
+          { name: 'Detox & Cleansing Herbal Tea / Tonic', badge: 'Cleansing', rating: '4.8 ★', sold: '105+ sold', explanation: 'Supports routine hydration and wellness.', basePrice: 205, mrp: 275 }
         ]
       },
       'bridal-events': {
@@ -869,24 +1240,25 @@
         options: ['Soft Radiant Glam', 'Full Glam & Lashes', 'Bridal / Traditional Glow', 'Party / Editorial Glam'],
         pricePerStep: 420,
         products: [
-          { name: 'White Wedding Bridal Makeup at Home', badge: 'Bridal', rating: '5.0 ★', sold: '70+ bookings', explanation: 'Full bridal glam at your home with skin prep, lashes, and long-wear finish.', basePrice: 1550 },
-          { name: 'Traditional Wedding / Lobola / Umabo Makeup at Home', badge: 'Traditional', rating: '5.0 ★', sold: '85+ bookings', explanation: 'Radiant or full glam tailored for traditional ceremonies at your home.', basePrice: 1350 },
-          { name: 'Matric Dance / Prom Makeup at Home', badge: 'Matric Dance', rating: '4.9 ★', sold: '95+ bookings', explanation: 'Event-ready glam applied at home before your celebration.', basePrice: 750 },
-          { name: 'Birthday, Anniversary & Party Glam at Home', badge: 'Celebration', rating: '4.9 ★', sold: '120+ bookings', explanation: 'Custom glam done at home for birthdays, dinners, and parties.', basePrice: 650 },
-          { name: 'Baby Shower, Kitchen Tea & Bridal Shower Makeup at Home', badge: 'Shower', rating: '4.9 ★', sold: '75+ bookings', explanation: 'Fresh, glowing makeup at home for showers and teas.', basePrice: 700 },
-          { name: 'Graduation, Corporate Event & Photoshoot Makeup', badge: 'Photoshoot', rating: '4.8 ★', sold: '65+ bookings', explanation: 'Camera-ready makeup at home for graduations, galas, and shoots.', basePrice: 680 },
-          { name: 'Bridal Squad / Group Home Booking', badge: 'Group', rating: '5.0 ★', sold: '50+ bookings', explanation: 'Coordinated at-home makeup session for bridal party or family.', basePrice: 1950 }
+          { name: 'White Wedding Bridal Makeup at Home', badge: 'Bridal', rating: '5.0 ★', sold: '70+ bookings', explanation: 'Full bridal glam at your home with skin prep, lashes, and long-wear finish.', basePrice: 1550, mrp: 2100 },
+          { name: 'Traditional Wedding / Lobola / Umabo Makeup at Home', badge: 'Traditional', rating: '5.0 ★', sold: '85+ bookings', explanation: 'Radiant or full glam tailored for traditional ceremonies at your home.', basePrice: 1350, mrp: 1850 },
+          { name: 'Matric Dance / Prom Makeup at Home', badge: 'Matric Dance', rating: '4.9 ★', sold: '95+ bookings', explanation: 'Event-ready glam applied at home before your celebration.', basePrice: 750, mrp: 1050 },
+          { name: 'Birthday, Anniversary & Party Glam at Home', badge: 'Celebration', rating: '4.9 ★', sold: '120+ bookings', explanation: 'Custom glam done at home for birthdays, dinners, and parties.', basePrice: 650, mrp: 900 },
+          { name: 'Baby Shower, Kitchen Tea & Bridal Shower Makeup at Home', badge: 'Shower', rating: '4.9 ★', sold: '75+ bookings', explanation: 'Fresh, glowing makeup at home for showers and teas.', basePrice: 700, mrp: 950 },
+          { name: 'Graduation, Corporate Event & Photoshoot Makeup', badge: 'Photoshoot', rating: '4.8 ★', sold: '65+ bookings', explanation: 'Camera-ready makeup at home for graduations, galas, and shoots.', basePrice: 680, mrp: 920 },
+          { name: 'Bridal Squad / Group Home Booking', badge: 'Group', rating: '5.0 ★', sold: '50+ bookings', explanation: 'Coordinated at-home makeup session for bridal party or family.', basePrice: 1950, mrp: 2650 }
         ]
       }
     };
 
     const pageInteractiveState = {};
     Object.entries(DEPARTMENT_PAGES).forEach(([key, cfg]) => {
-      pageInteractiveState[key] = { scaleVal: cfg.defaultVal, optionIdx: 0 };
+      pageInteractiveState[key] = { scaleVal: cfg.defaultVal, optionIdx: 0, filterTag: 'all' };
     });
 
     let cart = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || '[]');
     let placedOrders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
+    let wishlist = JSON.parse(localStorage.getItem(WISHLIST_STORAGE_KEY) || '[]');
 
     function computeItemPrice(basePrice, pageKey, scaleVal) {
       const cfg = DEPARTMENT_PAGES[pageKey];
@@ -894,7 +1266,106 @@
       return Math.max(45, Math.round(basePrice + steps * cfg.pricePerStep));
     }
 
-    // ==================== SEARCH ====================
+    function toggleWishlist(pageKey, prodIdx) {
+      const id = `${pageKey}:${prodIdx}`;
+      const existing = wishlist.indexOf(id);
+      if (existing > -1) wishlist.splice(existing, 1);
+      else wishlist.push(id);
+      localStorage.setItem(WISHLIST_STORAGE_KEY, JSON.stringify(wishlist));
+      updateWishlistBadge();
+      if (DEPARTMENT_PAGES[pageKey]) renderDeptProducts(pageKey);
+      renderTrendingPicksOnly();
+    }
+
+    function updateWishlistBadge() {
+      const el = document.getElementById('wishlist-count-badge');
+      if (el) el.textContent = wishlist.length;
+    }
+
+    function openWishlistModal() {
+      const modal = document.getElementById('wishlist-modal');
+      const box = document.getElementById('wishlist-items-container');
+      if (!wishlist.length) {
+        box.innerHTML = `<p class="text-xs text-[#69503f]">No saved items yet. Tap the heart ♡ on any product card to save it here.</p>`;
+      } else {
+        box.innerHTML = wishlist.map(entry => {
+          const [key, idxStr] = entry.split(':');
+          const cfg = DEPARTMENT_PAGES[key];
+          const prod = cfg && cfg.products[Number(idxStr)];
+          if (!prod) return '';
+          const st = pageInteractiveState[key];
+          const price = computeItemPrice(prod.basePrice, key, st.scaleVal);
+          const specs = `${st.scaleVal}${cfg.scaleUnit} • ${cfg.options[st.optionIdx]}`;
+          return `
+            <div class="bg-[#faf6f0] border border-[#e3d3bc] rounded-2xl p-3 flex items-center justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-extrabold text-[#7c4c20] uppercase">${cfg.title}</span>
+                <p class="text-xs font-bold text-[#23140b]">${prod.name}</p>
+                <span class="font-luxury text-xl font-bold brown-gradient-text">R${price.toLocaleString()}</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="addItemToCartAndRedirect('${cfg.title.replace(/'/g, "\\'")}', '${prod.name.replace(/'/g, "\\'")}', '${specs.replace(/'/g, "\\'")}', ${price}); closeWishlistModal();" class="luxe-btn text-[11px] font-extrabold px-3 py-1.5 rounded-lg">Add</button>
+                <button onclick="toggleWishlist('${key}', ${idxStr}); openWishlistModal();" class="text-xs text-[#9e3b24] font-bold px-2">✕</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function closeWishlistModal() {
+      document.getElementById('wishlist-modal').classList.add('hidden');
+    }
+
+    function openProductQuickView(pageKey, prodIdx) {
+      const cfg = DEPARTMENT_PAGES[pageKey];
+      const prod = cfg && cfg.products[prodIdx];
+      if (!prod) return;
+      const st = pageInteractiveState[pageKey];
+      const price = computeItemPrice(prod.basePrice, pageKey, st.scaleVal);
+      const mrp = computeItemPrice(prod.mrp || Math.round(prod.basePrice * 1.35), pageKey, st.scaleVal);
+      const specs = `${st.scaleVal}${cfg.scaleUnit} • ${cfg.options[st.optionIdx]}`;
+
+      document.getElementById('quickview-body').innerHTML = `
+        <span class="text-[10px] uppercase tracking-wider bg-[#efe6d8] text-[#6d411c] px-3 py-1 rounded-full font-extrabold">
+          ${cfg.title} • ${prod.rating || '4.9 ★'} (${prod.sold || 'In Stock'})
+        </span>
+        <h3 class="font-luxury text-3xl font-bold text-[#23140b] leading-tight">${prod.name}</h3>
+        <p class="text-xs sm:text-sm text-[#3b2617] leading-relaxed">${prod.explanation}</p>
+        <div class="bg-[#faf6f0] border border-[#e3d3bc] rounded-2xl p-4 space-y-2">
+          <div class="flex justify-between text-xs">
+            <span class="text-[#69503f] font-semibold">Selected Configuration:</span>
+            <strong class="text-[#23140b]">${specs}</strong>
+          </div>
+          <div class="flex justify-between text-xs">
+            <span class="text-[#69503f] font-semibold">Delivery & Payment:</span>
+            <strong class="text-[#23140b]">Cash on Delivery (JHB / Soweto / Bez Valley)</strong>
+          </div>
+          <div class="flex items-baseline justify-between pt-2 border-t border-[#e3d3bc]">
+            <span class="text-xs font-extrabold text-[#69503f]">Price (ZAR):</span>
+            <div>
+              <span class="text-xs line-through text-[#8a7160] mr-2">R${mrp.toLocaleString()}</span>
+              <span class="font-luxury text-4xl font-bold brown-gradient-text">R${price.toLocaleString()}</span>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button onclick="redirectToPage('${pageKey}'); closeProductQuickView();" class="bg-[#efe6d8] border border-[#cfb99d] text-[#23140b] font-extrabold text-xs py-3 rounded-xl">
+            Customize Size / Variant
+          </button>
+          <button onclick="addItemToCartAndRedirect('${cfg.title.replace(/'/g, "\\'")}', '${prod.name.replace(/'/g, "\\'")}', '${specs.replace(/'/g, "\\'")}', ${price}); closeProductQuickView();" class="luxe-btn font-extrabold text-xs py-3 rounded-xl">
+            Add to Bag & Checkout
+          </button>
+        </div>
+      `;
+      document.getElementById('product-quickview-modal').classList.remove('hidden');
+    }
+
+    function closeProductQuickView() {
+      document.getElementById('product-quickview-modal').classList.add('hidden');
+    }
+
     function handleMarketplaceSearch(query) {
       const q = (query || '').trim().toLowerCase();
       const panel = document.getElementById('search-results-panel');
@@ -909,10 +1380,12 @@
       Object.entries(DEPARTMENT_PAGES).forEach(([key, cfg]) => {
         const st = pageInteractiveState[key];
         const specSummary = `${st.scaleVal}${cfg.scaleUnit} • ${cfg.options[st.optionIdx]}`;
-        cfg.products.forEach(prod => {
+        cfg.products.forEach((prod, pIdx) => {
           const hay = `${prod.name} ${prod.explanation} ${prod.badge} ${cfg.title}`.toLowerCase();
           if (hay.includes(q)) {
             matches.push({
+              pageKey: key,
+              pIdx,
               dept: cfg.title,
               name: prod.name,
               specs: specSummary,
@@ -934,7 +1407,7 @@
         <div class="cream-card rounded-2xl p-3.5 flex flex-col justify-between gap-2">
           <div>
             <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#7c4c20]">${m.dept}</span>
-            <h4 class="font-bold text-xs sm:text-sm text-[#23140b] mt-0.5 leading-snug">${m.name}</h4>
+            <h4 onclick="openProductQuickView('${m.pageKey}', ${m.pIdx})" class="font-bold text-xs sm:text-sm text-[#23140b] mt-0.5 leading-snug cursor-pointer hover:underline">${m.name}</h4>
             <p class="text-[11px] text-[#69503f] mt-0.5">${m.specs}</p>
           </div>
           <div class="flex items-center justify-between pt-1">
@@ -955,37 +1428,42 @@
       document.getElementById('search-results-panel').classList.add('hidden');
     }
 
-    // ==================== RENDER STOREFRONT ====================
-    function renderAllPages() {
+    function renderTrendingPicksOnly() {
       const trendingGrid = document.getElementById('trending-picks-grid');
+      if (!trendingGrid) return;
       const featuredKeys = [
-        { key: 'smart-watches', idx: 0 },
-        { key: 'fashion-apparel', idx: 0 },
-        { key: 'perfumes', idx: 0 },
-        { key: 'perfumes', idx: 6 }
+        { key: 'smart-watches', idx: 0, floatClass: 'float-a' },
+        { key: 'fashion-apparel', idx: 0, floatClass: 'float-b' },
+        { key: 'perfumes', idx: 0, floatClass: 'float-c' },
+        { key: 'perfumes', idx: 6, floatClass: 'float-a' }
       ];
-      trendingGrid.innerHTML = featuredKeys.map(({ key, idx }) => {
+      trendingGrid.innerHTML = featuredKeys.map(({ key, idx, floatClass }) => {
         const cfg = DEPARTMENT_PAGES[key];
         const st = pageInteractiveState[key];
         const prod = cfg.products[idx];
         const price = computeItemPrice(prod.basePrice, key, st.scaleVal);
+        const mrp = computeItemPrice(prod.mrp || Math.round(prod.basePrice * 1.35), key, st.scaleVal);
         const specSummary = `${st.scaleVal}${cfg.scaleUnit} • ${cfg.options[st.optionIdx]}`;
+        const saved = wishlist.includes(`${key}:${idx}`);
         return `
-          <div class="glass-luxe rounded-3xl p-5 flex flex-col justify-between">
+          <div class="glass-luxe ${floatClass} rounded-3xl p-5 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-2">
                 <span class="text-[10px] font-extrabold uppercase tracking-wider bg-[#fffdf9] border border-[#cfb99d] text-[#6d411c] px-2.5 py-0.5 rounded-full">
                   ${prod.rating} • ${prod.sold}
                 </span>
-                <span class="text-[10px] font-bold text-[#69503f]">${cfg.title}</span>
+                <button onclick="toggleWishlist('${key}', ${idx})" class="text-sm font-bold ${saved ? 'text-[#9e3b24]' : 'text-[#69503f]'}">${saved ? '♥' : '♡'}</button>
               </div>
-              <h3 class="font-luxury text-2xl font-bold text-[#23140b] leading-snug">${prod.name}</h3>
+              <h3 onclick="openProductQuickView('${key}', ${idx})" class="font-luxury text-2xl font-bold text-[#23140b] leading-snug cursor-pointer hover:underline">${prod.name}</h3>
               <p class="text-xs text-[#3b2617] mt-1.5 leading-relaxed">${prod.explanation}</p>
             </div>
             <div class="pt-4">
               <div class="flex items-baseline justify-between mb-3">
                 <span class="text-[11px] font-semibold text-[#69503f]">${specSummary}</span>
-                <span class="font-luxury text-3xl font-bold brown-gradient-text">R${price.toLocaleString()}</span>
+                <div class="text-right">
+                  <span class="text-[11px] line-through text-[#8a7160] mr-1">R${mrp.toLocaleString()}</span>
+                  <span class="font-luxury text-3xl font-bold brown-gradient-text">R${price.toLocaleString()}</span>
+                </div>
               </div>
               <button onclick="addItemToCartAndRedirect('${cfg.title.replace(/'/g, "\\'")}', '${prod.name.replace(/'/g, "\\'")}', '${specSummary.replace(/'/g, "\\'")}', ${price})" class="w-full py-2.5 rounded-xl luxe-btn font-extrabold text-xs uppercase tracking-wider">
                 Add to Bag
@@ -994,13 +1472,24 @@
           </div>
         `;
       }).join('');
+    }
+
+    function renderAllPages() {
+      renderTrendingPicksOnly();
+
+      const homeReviewsEl = document.getElementById('home-reviews-section');
+      if (homeReviewsEl) homeReviewsEl.innerHTML = buildReviewsHtml('home');
+
+      const cartReviewsEl = document.getElementById('cart-reviews-section');
+      if (cartReviewsEl) cartReviewsEl.innerHTML = buildReviewsHtml('cart');
 
       const homeGrid = document.getElementById('home-pages-grid');
-      homeGrid.innerHTML = Object.entries(DEPARTMENT_PAGES).map(([key, cfg]) => `
-        <div class="glass-luxe rounded-3xl p-5 flex flex-col justify-between">
+      const floatClasses = ['float-a', 'float-b', 'float-c'];
+      homeGrid.innerHTML = Object.entries(DEPARTMENT_PAGES).map(([key, cfg], i) => `
+        <div class="glass-luxe ${floatClasses[i % floatClasses.length]} rounded-3xl p-5 flex flex-col justify-between">
           <div>
             <span class="text-[10px] uppercase tracking-wider bg-[#fffdf9] border border-[#cfb99d] text-[#6d411c] px-2.5 py-0.5 rounded-full font-extrabold">
-              ${cfg.products.length} Items
+              ${cfg.products.length} Items • ${PAGE_REVIEWS[key] ? PAGE_REVIEWS[key].totalText : '4.9 ★'}
             </span>
             <h3 class="font-luxury text-2xl sm:text-3xl font-bold text-[#23140b] mt-2.5">${cfg.title}</h3>
             <p class="text-xs text-[#69503f] font-semibold mt-0.5">${cfg.tagline}</p>
@@ -1030,8 +1519,7 @@
             </button>
           </div>
 
-          <!-- Scale & Variant Selector -->
-          <div class="glass-luxe rounded-3xl p-5 sm:p-6 mb-7 grid lg:grid-cols-12 gap-6 items-center">
+          <div class="glass-luxe rounded-3xl p-5 sm:p-6 mb-5 grid lg:grid-cols-12 gap-6 items-center">
             <div class="lg:col-span-5 cream-card rounded-2xl p-4 space-y-2.5">
               <div class="flex items-baseline justify-between">
                 <span class="text-[11px] uppercase tracking-wider text-[#69503f] font-bold">${cfg.scaleTitle}</span>
@@ -1086,11 +1574,27 @@
             </div>
           </div>
 
-          <div id="dept-items-${key}" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+          <div class="flex flex-wrap items-center gap-2 mb-6 text-xs font-bold">
+            <span class="text-[#69503f] uppercase tracking-wider text-[11px] mr-1">Filter:</span>
+            <button onclick="setDeptFilter('${key}', 'all')" class="filter-pill-${key} px-3.5 py-1.5 rounded-full bg-[#845224] text-[#fffdf9]">All (${cfg.products.length})</button>
+            <button onclick="setDeptFilter('${key}', 'under250')" class="filter-pill-${key} px-3.5 py-1.5 rounded-full bg-[#fffdf9] border border-[#cfb99d] text-[#23140b]">Under R250</button>
+            <button onclick="setDeptFilter('${key}', 'toprated')" class="filter-pill-${key} px-3.5 py-1.5 rounded-full bg-[#fffdf9] border border-[#cfb99d] text-[#23140b]">4.9★ & Above</button>
+          </div>
+
+          <div id="dept-items-${key}" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-8"></div>
+
+          <div class="glass-luxe rounded-3xl p-5 sm:p-8 space-y-5">
+            ${buildReviewsHtml(key)}
+          </div>
         `;
 
         renderDeptProducts(key);
       });
+    }
+
+    function setDeptFilter(key, tag) {
+      pageInteractiveState[key].filterTag = tag;
+      renderDeptProducts(key);
     }
 
     function updateDeptScale(key, rawVal) {
@@ -1128,47 +1632,6 @@
       renderTrendingPicksOnly();
     }
 
-    function renderTrendingPicksOnly() {
-      const trendingGrid = document.getElementById('trending-picks-grid');
-      if (!trendingGrid) return;
-      const featuredKeys = [
-        { key: 'smart-watches', idx: 0 },
-        { key: 'fashion-apparel', idx: 0 },
-        { key: 'perfumes', idx: 0 },
-        { key: 'perfumes', idx: 6 }
-      ];
-      trendingGrid.innerHTML = featuredKeys.map(({ key, idx }) => {
-        const cfg = DEPARTMENT_PAGES[key];
-        const st = pageInteractiveState[key];
-        const prod = cfg.products[idx];
-        const price = computeItemPrice(prod.basePrice, key, st.scaleVal);
-        const specSummary = `${st.scaleVal}${cfg.scaleUnit} • ${cfg.options[st.optionIdx]}`;
-        return `
-          <div class="glass-luxe rounded-3xl p-5 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="text-[10px] font-extrabold uppercase tracking-wider bg-[#fffdf9] border border-[#cfb99d] text-[#6d411c] px-2.5 py-0.5 rounded-full">
-                  ${prod.rating} • ${prod.sold}
-                </span>
-                <span class="text-[10px] font-bold text-[#69503f]">${cfg.title}</span>
-              </div>
-              <h3 class="font-luxury text-2xl font-bold text-[#23140b] leading-snug">${prod.name}</h3>
-              <p class="text-xs text-[#3b2617] mt-1.5 leading-relaxed">${prod.explanation}</p>
-            </div>
-            <div class="pt-4">
-              <div class="flex items-baseline justify-between mb-3">
-                <span class="text-[11px] font-semibold text-[#69503f]">${specSummary}</span>
-                <span class="font-luxury text-3xl font-bold brown-gradient-text">R${price.toLocaleString()}</span>
-              </div>
-              <button onclick="addItemToCartAndRedirect('${cfg.title.replace(/'/g, "\\'")}', '${prod.name.replace(/'/g, "\\'")}', '${specSummary.replace(/'/g, "\\'")}', ${price})" class="w-full py-2.5 rounded-xl luxe-btn font-extrabold text-xs uppercase tracking-wider">
-                Add to Bag
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
     function renderDeptProducts(key) {
       const cfg = DEPARTMENT_PAGES[key];
       const st = pageInteractiveState[key];
@@ -1176,40 +1639,60 @@
       const grid = document.getElementById(`dept-items-${key}`);
       if (!grid) return;
 
-      grid.innerHTML = cfg.products.map(prod => {
-        const price = computeItemPrice(prod.basePrice, key, st.scaleVal);
+      const floatClasses = ['float-a', 'float-b', 'float-c'];
+      const filtered = cfg.products
+        .map((prod, origIdx) => ({ prod, origIdx, price: computeItemPrice(prod.basePrice, key, st.scaleVal) }))
+        .filter(({ prod, price }) => {
+          if (st.filterTag === 'under250') return price < 250;
+          if (st.filterTag === 'toprated') return (prod.rating || '').includes('4.9') || (prod.rating || '').includes('5.0');
+          return true;
+        });
+
+      grid.innerHTML = filtered.map(({ prod, origIdx, price }, i) => {
+        const mrp = computeItemPrice(prod.mrp || Math.round(prod.basePrice * 1.35), key, st.scaleVal);
         const specSummary = `${st.scaleVal}${cfg.scaleUnit} • ${selectedOpt}`;
+        const saved = wishlist.includes(`${key}:${origIdx}`);
         return `
-          <div class="glass-luxe rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+          <div class="glass-luxe ${floatClasses[i % floatClasses.length]} rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-2">
                 <span class="text-[10px] uppercase tracking-wider bg-[#fffdf9] border border-[#cfb99d] text-[#6d411c] px-2.5 py-0.5 rounded-full font-extrabold">
                   ${prod.badge} • ${prod.rating || '4.9 ★'}
                 </span>
-                <span class="text-[11px] font-semibold text-[#69503f]">${specSummary}</span>
+                <div class="flex items-center gap-2">
+                  <span class="text-[11px] font-semibold text-[#69503f]">${specSummary}</span>
+                  <button onclick="toggleWishlist('${key}', ${origIdx})" class="text-sm font-bold ${saved ? 'text-[#9e3b24]' : 'text-[#69503f]'}">${saved ? '♥' : '♡'}</button>
+                </div>
               </div>
-              <h4 class="font-luxury text-2xl font-bold text-[#23140b] leading-snug">${prod.name}</h4>
+              <h4 onclick="openProductQuickView('${key}', ${origIdx})" class="font-luxury text-2xl font-bold text-[#23140b] leading-snug cursor-pointer hover:underline">${prod.name}</h4>
               <p class="text-xs sm:text-sm text-[#3b2617] mt-1.5 mb-4 leading-relaxed">${prod.explanation}</p>
             </div>
 
             <div>
               <div class="cream-card rounded-2xl px-4 py-3 mb-3.5 flex items-baseline justify-between">
                 <span class="text-xs text-[#69503f] font-semibold">Cash on Delivery</span>
-                <span class="font-luxury text-3xl font-bold brown-gradient-text">R${price.toLocaleString()}</span>
+                <div class="text-right">
+                  <span class="text-[11px] line-through text-[#8a7160] mr-1.5">R${mrp.toLocaleString()}</span>
+                  <span class="font-luxury text-3xl font-bold brown-gradient-text">R${price.toLocaleString()}</span>
+                </div>
               </div>
-              <button
-                onclick="addItemToCartAndRedirect('${cfg.title.replace(/'/g, "\\'")}', '${prod.name.replace(/'/g, "\\'")}', '${specSummary.replace(/'/g, "\\'")}', ${price})"
-                class="w-full py-3 rounded-xl luxe-btn font-extrabold text-xs uppercase tracking-wider"
-              >
-                Add to Bag
-              </button>
+              <div class="grid grid-cols-3 gap-2">
+                <button onclick="openProductQuickView('${key}', ${origIdx})" class="col-span-1 py-3 rounded-xl bg-[#fffdf9] hover:bg-[#efe6d8] border border-[#cfb99d] text-[#23140b] font-bold text-xs">
+                  Details
+                </button>
+                <button
+                  onclick="addItemToCartAndRedirect('${cfg.title.replace(/'/g, "\\'")}', '${prod.name.replace(/'/g, "\\'")}', '${specSummary.replace(/'/g, "\\'")}', ${price})"
+                  class="col-span-2 py-3 rounded-xl luxe-btn font-extrabold text-xs uppercase tracking-wider"
+                >
+                  Add to Bag
+                </button>
+              </div>
             </div>
           </div>
         `;
       }).join('');
     }
 
-    // ==================== BAG & WHATSAPP CHECKOUT TO THOE ====================
     function getCartQty() {
       return cart.reduce((sum, item) => sum + item.qty, 0);
     }
@@ -1252,24 +1735,29 @@
       saveCartState();
     }
 
-    function buildThoeWhatsAppUrl(order) {
+    function formatOrderTextForThoe(order) {
       const lines = [
-        `MANKONJENI ATELIER — NEW COD ORDER (#${order.orderId})`,
-        `Customer Name: ${order.customerName}`,
-        `Customer Phone: ${order.customerPhone}`,
-        `Delivery Area: ${order.deliveryZone}`,
-        `Delivery Address: ${order.streetAddress}`,
-        `Notes / Event Date: ${order.notes}`,
-        `Mode of Payment: ${order.paymentMode}`,
+        `*MANKONJENI ATELIER — NEW COD ORDER (#${order.orderId})*`,
+        `*Customer Name:* ${order.customerName}`,
+        `*Customer Phone:* ${order.customerPhone}`,
+        `*Delivery Area:* ${order.deliveryZone}`,
+        `*Delivery Address:* ${order.streetAddress}`,
+        `*Notes / Event Date:* ${order.notes}`,
+        `*Mode of Payment:* ${order.paymentMode}`,
         ``,
-        `Order Items:`
+        `*Ordered Items:*`
       ];
-      order.items.forEach(item => {
-        lines.push(`• [${item.department}] ${item.name} (${item.specs}) × ${item.qty} = R${(item.price * item.qty).toLocaleString()}`);
+      order.items.forEach((item, i) => {
+        lines.push(`${i + 1}. [${item.department}] ${item.name} (${item.specs}) x ${item.qty} = R${(item.price * item.qty).toLocaleString()}`);
       });
       lines.push(``);
-      lines.push(`Total Payable (COD): R${order.totalZar.toLocaleString()}`);
-      return `https://wa.me/${THOE_WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+      lines.push(`*Total Items:* ${order.totalQty}`);
+      lines.push(`*Total Payable (COD): R${order.totalZar.toLocaleString()}*`);
+      return lines.join('\n');
+    }
+
+    function buildThoeWhatsAppUrl(order) {
+      return `https://api.whatsapp.com/send?phone=${THOE_WHATSAPP_NUMBER}&text=${encodeURIComponent(formatOrderTextForThoe(order))}`;
     }
 
     function completeCheckoutAndDispatchWhatsApp() {
@@ -1278,7 +1766,7 @@
       errEl.textContent = '';
 
       if (!cart.length) {
-        errEl.textContent = 'Your bag is empty. Please add an item first.';
+        errEl.textContent = 'Your bag is empty. Please add an item before checking out.';
         errEl.classList.remove('hidden');
         return;
       }
@@ -1291,7 +1779,7 @@
       const paymentMode = 'Cash on Delivery (COD)';
 
       if (!customerName || !customerPhone || !streetAddress) {
-        errEl.textContent = 'Please fill in your Full Name, Phone / WhatsApp, and Full Delivery Address.';
+        errEl.textContent = 'Please complete your Full Name, Phone / WhatsApp, and Full Delivery Address.';
         errEl.classList.remove('hidden');
         return;
       }
@@ -1321,7 +1809,20 @@
       saveOrdersState();
 
       const waUrl = buildThoeWhatsAppUrl(newOrder);
-      window.open(waUrl, '_blank', 'noopener');
+      window.location.href = waUrl;
+    }
+
+    function copyOrderDetailsText(orderId) {
+      const ord = placedOrders.find(o => o.orderId === orderId);
+      if (!ord) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(formatOrderTextForThoe(ord)).catch(() => {});
+      }
+      const btn = document.getElementById(`copy-order-btn-${orderId}`);
+      if (btn) {
+        btn.textContent = '✓ Copied';
+        setTimeout(() => { btn.textContent = 'Copy Order Form'; }, 2000);
+      }
     }
 
     function renderPlacedOrderSlip() {
@@ -1337,15 +1838,20 @@
       const waUrl = buildThoeWhatsAppUrl(latest);
 
       container.innerHTML = `
-        <div class="cream-card rounded-2xl p-5 sm:p-6 border border-[#a47148] space-y-4">
+        <div class="cream-card rounded-2xl p-5 sm:p-6 border-2 border-[#a47148] space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#e4d6c3] pb-3">
             <div>
               <span class="text-[10px] uppercase tracking-wider text-[#7c4c20] font-extrabold">Order #${latest.orderId} • ${latest.timestamp}</span>
-              <h4 class="font-luxury text-2xl sm:text-3xl font-bold text-[#23140b]">Order Placed (${latest.paymentMode})</h4>
+              <h4 class="font-luxury text-2xl sm:text-3xl font-bold text-[#23140b]">Order Ready for Thoe (${latest.paymentMode})</h4>
             </div>
-            <a href="${waUrl}" target="_blank" rel="noopener" class="luxe-btn text-xs font-extrabold px-4 py-2 rounded-xl">
-              Send to Thoe on WhatsApp
-            </a>
+            <div class="flex flex-wrap gap-2">
+              <button id="copy-order-btn-${latest.orderId}" onclick="copyOrderDetailsText('${latest.orderId}')" class="bg-[#efe6d8] border border-[#cfb99d] text-[#23140b] text-xs font-extrabold px-3.5 py-2 rounded-xl">
+                Copy Order Form
+              </button>
+              <a href="${waUrl}" class="luxe-btn text-xs font-extrabold px-4 py-2 rounded-xl inline-flex items-center gap-1.5">
+                <span>Open Thoe WhatsApp (${THOE_DISPLAY_PHONE}) →</span>
+              </a>
+            </div>
           </div>
 
           <div class="grid sm:grid-cols-2 gap-2.5 text-xs text-[#3b2617] bg-[#faf6f0] p-3.5 rounded-xl border border-[#e4d6c3]">
@@ -1433,7 +1939,149 @@
       totalEl.textContent = `R${grandTotal.toLocaleString()}`;
     }
 
-    // ==================== CASPER AI AVATAR CONCIERGE ====================
+    let casperLang = 'en';
+
+    const CASPER_LANG_PACKS = {
+      en: {
+        greeting: 'Hey! I’m <strong>Casper</strong>. I speak <strong>English, isiZulu, isiXhosa, Sepedi, Afrikaans, Sesotho, Setswana, Xitsonga & Tshivenda</strong>. Ask me for prices, recommendations, delivery areas, or add items straight to your COD bag!',
+        watch: 'Our <strong>QAGSFLC Unisex Smart Sports Watch</strong> starts at <strong>R144</strong> (calls/message alerts, pedometer, calorie & distance tracking, multiple sports modes, music control, remote camera, alarm reminder, 180mAh battery & USB charging).',
+        top: 'The <strong>Women’s Casual Sleeveless Square Neck Rhinestone Camisole Top (Summer White)</strong> is <strong>R87</strong> in a slim-fit summer aesthetic, alongside cream beige and caramel editions.',
+        perfume: 'We stock <strong>men’s & women’s glass Eau de Parfum sprays</strong> (from R450) and <strong>high-concentration perfume oils</strong> (from R290), customizable from 15 ml to 100 ml.',
+        makeup: 'Our <strong>Makeup Kit</strong> covers primers, foundations, concealers, powders, blushes, contours, highlighters, eyeshadows, lashes, lipsticks, setting sprays, and brush sets.',
+        tupperware: 'Our <strong>Tupperware</strong> collection ranges from measuring & serving spoons (R95) and cups to airtight canisters and large family serving dishes (up to 10 L).',
+        hair: 'Explore <strong>Hair & Styling</strong> for growth oils, 24h edge control, wig sheen spray, lace tint mousse, shampoo/conditioner duos, and satin bonnets.',
+        herbal: 'Our <strong>Herbal Care</strong> page features immune tonics, digestive blends, seasonal infusions, muscle comfort rubs, and soothing herbal teas (100 ml–1000 ml).',
+        bridal: 'We offer <strong>Bridal & Event Makeup at Home</strong> across Johannesburg, Soweto & Bez Valley for white weddings, traditional ceremonies, matric dances, birthdays, showers & photoshoots (from R650).',
+        delivery: `We deliver across <strong>Johannesburg, Soweto, Bez Valley</strong> & surrounding areas with <strong>Cash on Delivery (COD)</strong>. Complete your Bag checkout and your full order form sends directly to Thoe (${THOE_DISPLAY_PHONE}) on WhatsApp.`,
+        fallback: 'I’m here to help you shop across all 8 departments or complete your Cash on Delivery checkout. Tell me what you’re looking for or tap a department below!'
+      },
+      zu: {
+        greeting: 'Sawubona! Ngingu-<strong>Casper</strong>. Ngikhuluma <strong>isiZulu, isiXhosa, Sepedi, Afrikaans, English, Sesotho, Setswana, Xitsonga ne-Tshivenda</strong>. Ngibuze ngamanani, amakha, amawashi, izimpahla, noma ukukhokha lapho kulethelwa (COD)!',
+        watch: 'Iwashi lethu i-<strong>QAGSFLC Unisex Smart Sports Watch</strong> liqala ku-<strong>R144</strong>—linamakholi nemiyalezo, i-pedometer, ama-sports modes, ukulawula umculo, ikhamera, nebhethri le-180mAh elishajwa nge-USB.',
+        top: 'I-<strong>Square Neck Rhinestone Camisole Top (Summer White)</strong> ibiza u-<strong>R87</strong>—isikibha esihle esine-rhinestone esilingana kahle ehlobo.',
+        perfume: 'Sinamakha ebhodlela lengilazi (<strong>Glass Perfumes</strong> kusuka ku-R450) namafutha amakha aqinile (<strong>High-Concentration Oils</strong> kusuka ku-R290) abesilisa nabesifazane.',
+        makeup: 'Kwi-<strong>Makeup Kit</strong> sinama-primer, foundation, concealer, powder, eyeshadow, izinkophe, ama-lipstick, setting spray namabhulashi.',
+        tupperware: 'Sinayo yonke i-<strong>Tupperware</strong> kusuka ezinkephini zokukala (R95), izinkomishi, iziqukathi zokudla kuze kufike ezitsheni ezinkulu zomndeni.',
+        hair: 'Kwi-<strong>Hair & Styling</strong> sinamafutha ezinwele, i-edge control, ama-wig spray, i-shampoo nama-satin bonnet.',
+        herbal: 'Kwi-<strong>Herbal Care</strong> sinamakhambi emvelo okuqinisa umzimba, esisu, amalunga kanye netiye lemvelo (100 ml–1000 ml).',
+        bridal: 'Senza i-<strong>Bridal & Event Makeup ekhaya lakho</strong> e-Johannesburg, Soweto nase-Bez Valley ngemishado, umembeso, i-matric dance namaphathi (kusuka ku-R650).',
+        delivery: `Siletha e-<strong>Johannesburg, Soweto, Bez Valley</strong> nezindawo eziseduze. Ukhokha ukheshi uma impahla ifika (<strong>COD</strong>), futhi i-oda lakho lithunyelwa ngqo ku-WhatsApp ka-Thoe (${THOE_DISPLAY_PHONE}).`,
+        fallback: 'Ngingakusiza ukukhetha amakha, iwashi, izimpahla, noma ukuqedela i-oda lakho le-COD ku-Thoe!'
+      },
+      xh: {
+        greeting: 'Molo! Ndingu-<strong>Casper</strong>. Ndithetha <strong>isiXhosa, isiZulu, Sepedi, Afrikaans, English, Sesotho, Setswana, Xitsonga ne-Tshivenda</strong>. Ndibuze ngamaxabiso, ii-perfumes, ii-watches, okanye i-Cash on Delivery (COD)!',
+        watch: 'I-<strong>QAGSFLC Unisex Smart Sports Watch</strong> iqala kwi-<strong>R144</strong>—ineefowuni nemiyalezo, i-pedometer, ii-sports modes, ulawulo lomculo, ikhamera, nebhetri eyi-180mAh ye-USB.',
+        top: 'I-<strong>Square Neck Rhinestone Camisole Top (Summer White)</strong> yi-<strong>R87</strong>—itop entle eneerhinestones elungele ihlobo.',
+        perfume: 'Sinee-<strong>Glass Perfumes</strong> (ukusuka kwi-R450) kunye nee-<strong>High-Concentration Perfume Oils</strong> (ukusuka kwi-R290) zamadoda nabasetyhini.',
+        makeup: 'Kwi-<strong>Makeup Kit</strong> sinee-primer, foundation, concealer, powder, eyeshadow, ii-lashes, ii-lipstick kunye neebhrashi.',
+        tupperware: 'Sinayo yonke i-<strong>Tupperware</strong> ukusuka kumacephe okulinganisa (R95), iikomityi ukuya kwizitya ezikhulu zosapho.',
+        hair: 'Kwi-<strong>Hair & Styling</strong> sinee-oyile zeenwele, i-edge control, i-wig spray, i-shampoo kunye nee-satin bonnet.',
+        herbal: 'Kwi-<strong>Herbal Care</strong> sineethonikhi namayeza esintu okomeleza umzimba nesisu (100 ml–1000 ml).',
+        bridal: 'Senza i-<strong>Bridal & Event Makeup ekhayeni lakho</strong> e-Johannesburg, Soweto nase-Bez Valley ngemitshato, imicimbi yesintu, i-matric dance namatheko (ukusuka kwi-R650).',
+        delivery: `Sihambisa e-<strong>Johannesburg, Soweto, Bez Valley</strong> nakwiindawo ezingqongileyo nge-<strong>Cash on Delivery (COD)</strong>. Xa ugqiba ukuthenga, i-odolo yakho iya ngqo ku-WhatsApp ka-Thoe (${THOE_DISPLAY_PHONE}).`,
+        fallback: 'Ndingakunceda ukhethe iimveliso okanye ugqibezele i-odolo yakho ye-COD!'
+      },
+      nso: {
+        greeting: 'Dumela! Ke nna <strong>Casper</strong>. Ke bolela <strong>Sepedi, isiZulu, isiXhosa, Afrikaans, English, Sesotho, Setswana, Xitsonga le Tshivenda</strong>. Mpotše ka ditheko, dinkgišabose, diwatšhe, Tupperware goba Cash on Delivery (COD)!',
+        watch: 'Watšhe ya rena ya <strong>QAGSFLC Unisex Smart Sports Watch</strong> e thoma ka <strong>R144</strong>—e na le megala le melaetša, pedometer, sports modes, mmino, khamera le betri ya 180mAh ya USB.',
+        top: '<strong>Square Neck Rhinestone Camisole Top (Summer White)</strong> ke <strong>R87</strong>—top ye botse ya selemo yeo e nago le di-rhinestone.',
+        perfume: 'Re na le <strong>Glass Perfumes</strong> (go tloga go R450) le <strong>High-Concentration Perfume Oils</strong> (go tloga go R290) tša banna le basadi.',
+        makeup: 'Go <strong>Makeup Kit</strong> re na le primer, foundation, concealer, powder, eyeshadow, ditshepe tša mahlo, lipstick le diporaše.',
+        tupperware: 'Re na le <strong>Tupperware</strong> ka moka go tloga go digwana (R95), dikomiki go fihla go dibjana tše dikgolo tša lapa.',
+        hair: 'Go <strong>Hair & Styling</strong> re na le makhura a moriri, edge control, wig spray, shampoo le satin bonnets.',
+        herbal: 'Go <strong>Herbal Care</strong> re na le dihlare tša tlhago tša go matlafatša mmele le mala (100 ml–1000 ml).',
+        bridal: 'Re dira <strong>Bridal & Event Makeup ka gae</strong> mo Johannesburg, Soweto le Bez Valley bakeng sa manyalo, matric dance le meletlo (go tloga go R650).',
+        delivery: `Re tliša dithoto mo <strong>Johannesburg, Soweto, Bez Valley</strong> le mafelo a kgauswi ka <strong>Cash on Delivery (COD)</strong>. Ge o fetša go reka, odara ya gago e romelwa thwii go WhatsApp ya Thoe (${THOE_DISPLAY_PHONE}).`,
+        fallback: 'Nka go thuša go kgetha dithoto goba go fetša odara ya gago ya COD!'
+      },
+      af: {
+        greeting: 'Hallo! Ek is <strong>Casper</strong>. Ek praat <strong>Afrikaans, English, isiZulu, isiXhosa, Sepedi, Sesotho, Setswana, Xitsonga & Tshivenda</strong>. Vra my oor pryse, parfuum, slimhorlosies, Tupperware of Kontant by Aflewering (COD)!',
+        watch: 'Ons <strong>QAGSFLC Unisex Smart Sports Watch</strong> begin by <strong>R144</strong>—met oproep- en boodskapkennisgewings, stapteller, sportmodusse, musiekbeheer, afstandkamera en 180mAh USB-battery.',
+        top: 'Die <strong>Square Neck Rhinestone Camisole Top (Summer White)</strong> kos <strong>R87</strong>—’n stylvolle somer-top met strass-steentjies.',
+        perfume: 'Ons bied <strong>glas Eau de Parfum-spuite</strong> (vanaf R450) en <strong>hoë-konsentrasie parfuumolies</strong> (vanaf R290) vir mans en dames.',
+        makeup: 'Ons <strong>Makeup Kit</strong> sluit onderlaag, verbloemer, poeier, oogskadu, wimpers, lipstiffies en kwasse in.',
+        tupperware: 'Ons <strong>Tupperware</strong>-reeks strek van maatlepels (R95) en bekers tot lugdigte houers en groot opdienskotte.',
+        hair: 'In <strong>Hair & Styling</strong> het ons haarolies, edge control, pruik-glanssproei, sjampoe en satyn-bonnets.',
+        herbal: 'Ons <strong>Herbal Care</strong> bied kruietonikums, spysverteringsmengsels en kalmerende kruietee (100 ml–1000 ml).',
+        bridal: 'Ons doen <strong>Bruids- & Geleentheidsgrimering by jou huis</strong> in Johannesburg, Soweto & Bez Valley (vanaf R650).',
+        delivery: `Ons lewer af in <strong>Johannesburg, Soweto, Bez Valley</strong> & omliggende areas met <strong>Kontant by Aflewering (COD)</strong>. Voltooi jou mandjie en jou bestelling gaan direk na Thoe (${THOE_DISPLAY_PHONE}) op WhatsApp.`,
+        fallback: 'Ek kan jou help om produkte te kies of jou COD-bestelling direk aan Thoe te stuur!'
+      },
+      st: {
+        greeting: 'Dumela! Ke nna <strong>Casper</strong>. Ke bua <strong>Sesotho, English, isiZulu, isiXhosa, Sepedi, Afrikaans, Setswana, Xitsonga le Tshivenda</strong>. Mpotsa ka ditheko, ditlolo, diwatjhe, kapa Cash on Delivery (COD)!',
+        watch: 'Watjhe ya rona ya <strong>QAGSFLC Unisex Smart Sports Watch</strong> e qala ho <strong>R144</strong>—e na le mehala, melaetsa, pedometer, sports modes, mmino le betri ya 180mAh ya USB.',
+        top: '<strong>Square Neck Rhinestone Camisole Top (Summer White)</strong> ke <strong>R87</strong>—top e ntle ya lehlabula e nang le di-rhinestone.',
+        perfume: 'Re na le <strong>Glass Perfumes</strong> (ho tloha ho R450) le <strong>High-Concentration Perfume Oils</strong> (ho tloha ho R290) tsa banna le basadi.',
+        makeup: 'Ho <strong>Makeup Kit</strong> re na le primer, foundation, concealer, powder, eyeshadow, lashes, lipstick le borashe.',
+        tupperware: 'Re na le <strong>Tupperware</strong> yohle ho tloha ho dikgaba tsa ho lekanya (R95), dikopi ho fihlela ho dijana tse kgolo tsa lelapa.',
+        hair: 'Ho <strong>Hair & Styling</strong> re na le oli ya moriri, edge control, wig spray, shampoo le satin bonnets.',
+        herbal: 'Ho <strong>Herbal Care</strong> re na le ditlhare tsa tlhaho tsa ho matlafatsa mmele le mala (100 ml–1000 ml).',
+        bridal: 'Re etsa <strong>Bridal & Event Makeup lapeng la hao</strong> Johannesburg, Soweto le Bez Valley bakeng sa machato, matric dance le meketjana (ho tloha ho R650).',
+        delivery: `Re tlisa dithoto <strong>Johannesburg, Soweto, Bez Valley</strong> le dibaka tse haufi ka <strong>Cash on Delivery (COD)</strong>. Ha o qeta ho reka, odara ya hao e ya ho WhatsApp ya Thoe (${THOE_DISPLAY_PHONE}).`,
+        fallback: 'Nka o thusa ho kgetha dihlahiswa kapa ho phethela odara ya hao ya COD!'
+      },
+      tn: {
+        greeting: 'Dumela! Ke nna <strong>Casper</strong>. Ke bua <strong>Setswana, English, isiZulu, isiXhosa, Sepedi, Afrikaans, Sesotho, Xitsonga le Tshivenda</strong>. Mpotse ka ditlhwatlhwa, dinkgisamonate, diwatšhe, Tupperware kgotsa Cash on Delivery (COD)!',
+        watch: 'Watšhe ya rona ya <strong>QAGSFLC Unisex Smart Sports Watch</strong> e simolola ka <strong>R144</strong>—e na le megala le melaetsa, pedometer, sports modes, mmino le betri ya 180mAh ya USB.',
+        top: '<strong>Square Neck Rhinestone Camisole Top (Summer White)</strong> ke <strong>R87</strong>—top e ntle ya selemo e e nang le di-rhinestone.',
+        perfume: 'Re na le <strong>Glass Perfumes</strong> (go tloga go R450) le <strong>High-Concentration Perfume Oils</strong> (go tloga go R290) tsa banna le basadi.',
+        makeup: 'Mo <strong>Makeup Kit</strong> re na le primer, foundation, concealer, powder, eyeshadow, lashes, lipstick le boratšhe.',
+        tupperware: 'Re na le <strong>Tupperware</strong> yotlhe go tloga go dintshwana (R95), dikopi go fitlha go dijana tse dikgolo tsa lelapa.',
+        hair: 'Mo <strong>Hair & Styling</strong> re na le oli ya moriri, edge control, wig spray, shampoo le satin bonnets.',
+        herbal: 'Mo <strong>Herbal Care</strong> re na le melemo ya tlholego ya go nonotsha mmele le mala (100 ml–1000 ml).',
+        bridal: 'Re dira <strong>Bridal & Event Makeup kwa gae</strong> mo Johannesburg, Soweto le Bez Valley ka manyalo, matric dance le meletlo (go tloga go R650).',
+        delivery: `Re tlisa dithoto mo <strong>Johannesburg, Soweto, Bez Valley</strong> le mafelo a a gaufi ka <strong>Cash on Delivery (COD)</strong>. Fa o fetsa go reka, odara ya gago e romelwa kwa WhatsApp ya Thoe (${THOE_DISPLAY_PHONE}).`,
+        fallback: 'Nka go thusa go tlhopha dithoto kgotsa go fetsa odara ya gago ya COD!'
+      },
+      ts: {
+        greeting: 'Avuxeni! Hi mina <strong>Casper</strong>. Ndzi vulavula <strong>Xitsonga, English, isiZulu, isiXhosa, Sepedi, Afrikaans, Sesotho, Setswana na Tshivenda</strong>. Ndzi vutise hi minxavo, swinun’hwelo, tiwachi, Tupperware kumbe Cash on Delivery (COD)!',
+        watch: 'Wachi ya hina ya <strong>QAGSFLC Unisex Smart Sports Watch</strong> yi sungula hi <strong>R144</strong>—yi na tingcingo na marungula, pedometer, sports modes, vuyimbeleri na betri ya 180mAh ya USB.',
+        top: '<strong>Square Neck Rhinestone Camisole Top (Summer White)</strong> i <strong>R87</strong>—top yo saseka ya ximumu leyi nga na ti-rhinestone.',
+        perfume: 'Hi na <strong>Glass Perfumes</strong> (ku suka eka R450) na <strong>High-Concentration Perfume Oils</strong> (ku suka eka R290) ta vavanuna na vavasati.',
+        makeup: 'Eka <strong>Makeup Kit</strong> hi na primer, foundation, concealer, powder, eyeshadow, lashes, lipstick na tiburachi.',
+        tupperware: 'Hi na <strong>Tupperware</strong> hinkwayo ku suka eka swipunu swo pima (R95), tikomichi ku fika eka swibya leswikulu swa ndyangu.',
+        hair: 'Eka <strong>Hair & Styling</strong> hi na mafurha ya misisi, edge control, wig spray, shampoo na satin bonnets.',
+        herbal: 'Eka <strong>Herbal Care</strong> hi na mirhi ya ntumbuluko yo tiyisa miri na khwiri (100 ml–1000 ml).',
+        bridal: 'Hi endla <strong>Bridal & Event Makeup ekaya ka wena</strong> eJohannesburg, Soweto na Bez Valley eka micato, matric dance na minkhuvo (ku suka eka R650).',
+        delivery: `Hi rhumela tinhundzu e<strong>Johannesburg, Soweto, Bez Valley</strong> na tindhawu ta le kusuhi hi <strong>Cash on Delivery (COD)</strong>. Loko u heta ku xava, odara ya wena yi ya eka WhatsApp ya Thoe (${THOE_DISPLAY_PHONE}).`,
+        fallback: 'Ndzi nga ku pfuna ku hlawula tinhundzu kumbe ku hetisa odara ya wena ya COD!'
+      },
+      ve: {
+        greeting: 'Ndaa / Aa! Ndi nne <strong>Casper</strong>. Ndi amba <strong>Tshivenda, English, isiZulu, isiXhosa, Sepedi, Afrikaans, Sesotho, Setswana na Xitsonga</strong>. Mmbudziseni nga mitengo, zwilavhi, dziwatshi, Tupperware kana Cash on Delivery (COD)!',
+        watch: 'Watshi yashu ya <strong>QAGSFLC Unisex Smart Sports Watch</strong> i thoma kha <strong>R144</strong>—i na luṱingo na milaedza, pedometer, sports modes, muzika na betri ya 180mAh ya USB.',
+        top: '<strong>Square Neck Rhinestone Camisole Top (Summer White)</strong> ndi <strong>R87</strong>—top yavhuḓi ya tshilimo i re na dzi-rhinestone.',
+        perfume: 'Ri na <strong>Glass Perfumes</strong> (u bva kha R450) na <strong>High-Concentration Perfume Oils</strong> (u bva kha R290) dza vhanna na vhafumakadzi.',
+        makeup: 'Kha <strong>Makeup Kit</strong> ri na primer, foundation, concealer, powder, eyeshadow, lashes, lipstick na dziburashi.',
+        tupperware: 'Ri na <strong>Tupperware</strong> yoṱhe u bva kha zwipunu zwa u kala (R95), dzikhaphu u swika kha zwidongo zwihulu zwa muṱa.',
+        hair: 'Kha <strong>Hair & Styling</strong> ri na mapfura a mavhudzi, edge control, wig spray, shampoo na satin bonnets.',
+        herbal: 'Kha <strong>Herbal Care</strong> ri na mishonga ya mvelo ya u khwaṱhisa muvhili na thumbu (100 ml–1000 ml).',
+        bridal: 'Ri ita <strong>Bridal & Event Makeup hayani haṋu</strong> Johannesburg, Soweto na Bez Valley kha mbingano, matric dance na minyanya (u bva kha R650).',
+        delivery: `Ri isa thundu <strong>Johannesburg, Soweto, Bez Valley</strong> na vhupo ha tsini nga <strong>Cash on Delivery (COD)</strong>. Musi no fhedza u renga, odara yaṋu i rumelwa kha WhatsApp ya Thoe (${THOE_DISPLAY_PHONE}).`,
+        fallback: 'Ndi nga ni thusa u nanga thundu kana u fhedzisa odara yaṋu ya COD!'
+      }
+    };
+
+    function detectSouthAfricanLanguage(text) {
+      const t = text.toLowerCase();
+      if (/\b(sawubona|ngifuna|amakha|iwashi|malini|ngicela|siletha|ikhaya|yebo|unjani)\b/.test(t)) return 'zu';
+      if (/\b(molo|ndifuna|i-odolo|ndicela|ekhayeni|kunjani|ewe|amaxabiso)\b/.test(t)) return 'xh';
+      if (/\b(ke nyaka|mpotše|ditheko|dinkgišabose|lekgowa|thobela)\b/.test(t)) return 'nso';
+      if (/\b(hallo|kontant|aflewering|parfuum|horlosie|prys|asseblief|baie dankie|vertel)\b/.test(t)) return 'af';
+      if (/\b(ke batla|ditlolo|diwatjhe|kea leboha|khotso)\b/.test(t)) return 'st';
+      if (/\b(ke batla|dinkgisamonate|ditlhwatlhwa|ke a leboga)\b/.test(t)) return 'tn';
+      if (/\b(avuxeni|ndzi lava|swinun’hwelo|minxavo|ndza khensa)\b/.test(t)) return 'ts';
+      if (/\b(ndaa|aa|ndi toda|zwilavhi|mitengo|ndo livhuwa)\b/.test(t)) return 've';
+      return casperLang;
+    }
+
+    function setCasperLanguage(lang) {
+      if (!CASPER_LANG_PACKS[lang]) return;
+      casperLang = lang;
+      const sel = document.getElementById('casper-lang-select');
+      if (sel) sel.value = lang;
+      appendCasperBubble(CASPER_LANG_PACKS[lang].greeting, 'casper', null);
+    }
+
     function toggleCasperChat(forceOpen) {
       const win = document.getElementById('casper-chat-window');
       if (!win) return;
@@ -1443,6 +2091,10 @@
         win.classList.toggle('hidden');
       }
       if (!win.classList.contains('hidden')) {
+        const box = document.getElementById('casper-messages');
+        if (box && !box.children.length) {
+          appendCasperBubble(CASPER_LANG_PACKS[casperLang].greeting, 'casper', null);
+        }
         const inp = document.getElementById('casper-input');
         if (inp) inp.focus();
       }
@@ -1456,7 +2108,7 @@
         div.className = 'ml-auto max-w-[85%] bg-[#845224] text-[#fffdf9] rounded-2xl rounded-br-sm px-3.5 py-2 leading-relaxed font-medium';
         div.textContent = text;
       } else {
-        div.className = 'mr-auto max-w-[90%] bg-[#fffdf9] border border-[#e3d3bc] text-[#23140b] rounded-2xl rounded-bl-sm p-3 leading-relaxed space-y-2 shadow-xs';
+        div.className = 'mr-auto max-w-[92%] bg-[#fffdf9] border border-[#e3d3bc] text-[#23140b] rounded-2xl rounded-bl-sm p-3 leading-relaxed space-y-2 shadow-xs';
         div.innerHTML = `<p>${text}</p>` + (actionPage
           ? `<button onclick="redirectToPage('${actionPage}'); toggleCasperChat(false);" class="luxe-btn text-[11px] font-extrabold px-3 py-1.5 rounded-lg inline-block">Open ${DEPARTMENT_PAGES[actionPage] ? DEPARTMENT_PAGES[actionPage].title : 'Checkout Bag'} →</button>`
           : '');
@@ -1466,53 +2118,46 @@
     }
 
     function generateCasperReply(rawPrompt) {
+      const detected = detectSouthAfricanLanguage(rawPrompt);
+      if (detected !== casperLang) {
+        casperLang = detected;
+        const sel = document.getElementById('casper-lang-select');
+        if (sel) sel.value = detected;
+      }
+      const pack = CASPER_LANG_PACKS[casperLang] || CASPER_LANG_PACKS.en;
       const p = rawPrompt.toLowerCase();
-      if (p.includes('watch') || p.includes('qagsflc') || p.includes('144')) {
-        return {
-          reply: 'The <strong>QAGSFLC Unisex Smart Sports Watch</strong> starts at <strong>R144</strong> with wireless call/message alerts, pedometer, calorie & distance tracking, multiple sports modes, music control, remote camera, alarm reminders, a 180mAh battery, and USB charging.',
-          page: 'smart-watches'
-        };
+
+      if (/(watch|iwashi|watšhe|watjhe|horlosie|qagsflc|144)/.test(p)) {
+        return { reply: pack.watch, page: 'smart-watches' };
       }
-      if (p.includes('top') || p.includes('camisole') || p.includes('rhinestone') || p.includes('87') || p.includes('fashion') || p.includes('dress')) {
-        return {
-          reply: 'Our <strong>Women’s Casual Sleeveless Square Neck Rhinestone Camisole Top (Summer White)</strong> starts at <strong>R87</strong> in a slim-fit summer aesthetic, alongside warm beige, caramel, and multi-pack options.',
-          page: 'fashion-apparel'
-        };
+      if (/(top|camisole|rhinestone|87|fashion|dress|isikibha|impahla)/.test(p)) {
+        return { reply: pack.top, page: 'fashion-apparel' };
       }
-      if (p.includes('perfume') || p.includes('oil') || p.includes('scent') || p.includes('oud') || p.includes('fragrance')) {
-        return {
-          reply: 'We carry both <strong>glass Eau de Parfum sprays</strong> and <strong>high-concentration perfume oils</strong> for men and women, adjustable by bottle volume (15 ml to 100 ml).',
-          page: 'perfumes'
-        };
+      if (/(perfume|amakha|parfuum|dinkgi|oil|oud|fragrance|scent|zwilavhi|swinun)/.test(p)) {
+        return { reply: pack.perfume, page: 'perfumes' };
       }
-      if (p.includes('makeup') || p.includes('foundation') || p.includes('lip') || p.includes('brush')) {
-        return {
-          reply: 'Explore primers, foundations, concealers, powders, blushes, contours, highlighters, eyeshadows, lashes, lipsticks, setting sprays, and brush sets in our Makeup Kit catalog.',
-          page: 'makeup-kit'
-        };
+      if (/(makeup|foundation|lip|brush|grimering|ditlolo)/.test(p)) {
+        return { reply: pack.makeup, page: 'makeup-kit' };
       }
-      if (p.includes('tupperware') || p.includes('dish') || p.includes('spoon') || p.includes('cup') || p.includes('kitchen')) {
-        return {
-          reply: 'From measuring & serving spoons, cups, and lunchboxes to airtight canisters and large family serving dishes, you can filter by litre capacity right in Tupperware.',
-          page: 'tupperware'
-        };
+      if (/(tupperware|dish|spoon|cup|kitchen|izinkepe|digwana|zwidongo)/.test(p)) {
+        return { reply: pack.tupperware, page: 'tupperware' };
       }
-      if (p.includes('bridal') || p.includes('wedding') || p.includes('matric') || p.includes('event') || p.includes('home makeup')) {
-        return {
-          reply: 'We offer on-location makeup at your home for white weddings, traditional ceremonies, matric dances, birthdays, baby showers, and photoshoots.',
-          page: 'bridal-events'
-        };
+      if (/(hair|wig|braid|izinwele|moriri|haar|mavhudzi)/.test(p)) {
+        return { reply: pack.hair, page: 'hair-styling' };
       }
-      if (p.includes('cod') || p.includes('cash') || p.includes('pay') || p.includes('deliver') || p.includes('thoe') || p.includes('soweto') || p.includes('johannesburg') || p.includes('bez')) {
-        return {
-          reply: `We deliver across <strong>Johannesburg, Soweto, Bez Valley</strong>, and surrounding areas with <strong>Cash on Delivery (COD)</strong> in ZAR. Fill your details in the Bag and your order sends directly to Thoe (${THOE_DISPLAY_PHONE}) on WhatsApp.`,
-          page: 'cart'
-        };
+      if (/(herbal|amakhambi|dihlare|kruie|mishonga|mirhi|tonic)/.test(p)) {
+        return { reply: pack.herbal, page: 'herbal-medication' };
       }
-      return {
-        reply: 'I can help you pick products, compare sizes/volumes, book bridal makeup, or head to your COD checkout bag. Which department would you like to visit?',
-        page: 'home'
-      };
+      if (/(bridal|wedding|matric|event|umshado|lenyalo|bruid|mbingano)/.test(p)) {
+        return { reply: pack.bridal, page: 'bridal-events' };
+      }
+      if (/(cod|cash|pay|deliver|thoe|soweto|johannesburg|bez|kontant|ukheshi|odolo|odara|checkout|bag)/.test(p)) {
+        return { reply: pack.delivery, page: 'cart' };
+      }
+      if (/(sawubona|molo|dumela|hallo|avuxeni|ndaa|hello|hi|hey)/.test(p)) {
+        return { reply: pack.greeting, page: 'home' };
+      }
+      return { reply: pack.fallback, page: 'home' };
     }
 
     function askCasperQuick(promptText) {
@@ -1534,7 +2179,6 @@
       setTimeout(() => appendCasperBubble(res.reply, 'casper', res.page), 160);
     }
 
-    // ==================== PAGE ROUTER ====================
     const VALID_PAGES = ['home', 'perfumes', 'smart-watches', 'fashion-apparel', 'makeup-kit', 'tupperware', 'hair-styling', 'herbal-medication', 'bridal-events', 'cart'];
 
     function getCurrentPageFromUrl() {
@@ -1585,11 +2229,11 @@
       renderActivePage(getCurrentPageFromUrl());
     });
 
-    // Init
     renderAllPages();
     updateCartUI();
+    updateWishlistBadge();
     renderPlacedOrderSlip();
     renderActivePage(getCurrentPageFromUrl());
   </script>
 </body>
-</html>
+          </html>
